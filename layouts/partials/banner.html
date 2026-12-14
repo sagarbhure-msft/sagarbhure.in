@@ -1,0 +1,17 @@
+{{- /* Full-bleed photo banner.
+  dict: img (path prefix, files are <img>-<width>.webp), widths (ascending slice), w, h (intrinsic size of largest),
+  alt, fig (label), caption, title (optional serif line), eager (bool), class (optional modifier) */ -}}
+{{- $srcset := slice }}{{ range .widths }}{{ $srcset = $srcset | append (printf "%s-%d.webp %dw" $.img . .) }}{{ end }}
+{{- $largest := index .widths (sub (len .widths) 1) }}
+<figure class="banner{{ with .class }} {{ . }}{{ end }}">
+  <img src="{{ printf "%s-%d.webp" .img $largest }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 700px) 100vw, 320px" width="{{ .w }}" height="{{ .h }}" alt="{{ .alt }}" {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+  <figcaption class="banner-cap">
+    <div class="wrap">
+      <div>
+        {{- with .fig }}<span class="label">{{ . }}</span>{{ end }}
+        {{- with .title }}<p class="banner-title">{{ . | markdownify }}</p>{{ end }}
+      </div>
+      {{- with .caption }}<span class="banner-sub">{{ . }}</span>{{ end }}
+    </div>
+  </figcaption>
+</figure>
