@@ -10,47 +10,42 @@
   {{- with .location }}{{ if ne . "Online" }}{{ $countries = $countries | append (index (last 1 (split . ", ")) 0) }}{{ end }}{{ end }}
 {{- end }}
 {{- $events = $events | uniq }}{{ $countries = $countries | uniq }}
-{{- $bh := slice }}{{ $other := slice }}
-{{- range $events }}{{ if hasPrefix . "Black Hat" }}{{ $bh = $bh | append . }}{{ else }}{{ $other = $other | append . }}{{ end }}{{ end }}
 {{- $granted := where $r.patents "status" "Granted" }}
 {{- $published := sub (len $r.patents) (len $granted) }}
 {{- $owasp := index $r.open_source 0 }}
 
+{{- $brands := slice "Black Hat" "BlueHat" "SecTor" "HITCON" "NorthSec" "HITB" "Hack in Paris" "BSides" }}
+{{- $venues := slice }}
+{{- range $brands }}{{ $b := . }}{{ range first 1 (where $talks "event" "like" $b) }}{{ $venues = $venues | append $b }}{{ end }}{{ end }}
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="label"><b>●</b>&nbsp; Engineer · Security researcher</p>
-      <h1 id="hero-title">{{ with .Params.headline }}{{ replace (htmlEscape .) "intelligent systems" "<em>intelligent systems</em>" | safeHTML }}{{ else }}I build <em>intelligent systems</em> and research how they fail.{{ end }}</h1>
-      <p class="lede">{{ with .Params.lede }}{{ . }}{{ else }}I'm Sagar Bhure, a {{ $p.role }} on {{ $p.employerTeam }} at {{ $p.employer }}.{{ end }}</p>
-      <div class="btn-row">
-        <a class="btn primary" href="#s-work">See selected work <span class="arr" aria-hidden="true">↓</span></a>
-        <a class="btn" href="/contact/#route-speaking">Invite me to speak <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <figure class="frame hero-fig">
-      <div class="ph">
-        <img src="/images/portrait-960.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 1240px) 460px, (min-width: 881px) 36vw, 420px" width="960" height="1200" alt="Portrait of Sagar Bhure" fetchpriority="high" decoding="async">
-      </div>
-      <figcaption><span><b>Fig. 0</b> — Sagar Bhure</span><span>{{ $p.employer }} · {{ $p.employerTeam }}</span></figcaption>
+  <div class="hero-main">
+    <figure class="hero-visual">
+      <img src="/images/bh-india-2026-hall-1280.webp" srcset="/images/bh-india-2026-hall-640.webp 640w, /images/bh-india-2026-hall-1280.webp 1280w" sizes="(min-width: 1100px) 50vw, (min-width: 700px) 100vw, 320px" width="1280" height="854" alt="Sagar Bhure on stage at Black Hat India 2026, his speaker introduction on the main screen, facing a full hall." fetchpriority="high">
+      <figcaption>Black Hat India 2026 · ‘One Agent to Own Them All’</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="proof" aria-label="At a glance">
-  <div class="wrap">
-    <ul class="proof-grid">
-      <li data-reveal><span class="big">{{ len $talks }}</span><span class="label">Talks since {{ $since }}</span></li>
-      <li data-reveal><span class="big">{{ len $granted }}</span><span class="label">US patent granted · {{ $published }} published application{{ if ne $published 1 }}s{{ end }}</span></li>
-      <li data-reveal><span class="big"><em>Top</em> 10</span><span class="label">{{ replace $owasp.name "Machine Learning" "ML" }} · {{ lower $owasp.role }}</span></li>
-      <li data-reveal><span class="big">{{ len $events }}</span><span class="label">Events across {{ len $countries }} countries</span></li>
-    </ul>
-    <div class="venues">
-      <span class="label">On stage at</span>
-      <ul>{{ range ($bh | append $other) }}<li>{{ . }}</li>{{ end }}</ul>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="hero-sig" data-in="1">AI systems <span>×</span> Security <span>×</span> Engineering</p>
+        <h1 id="hero-title" data-in="2">{{ with .Params.headline }}{{ . | markdownify }}{{ else }}I build AI systems, and <em>break them</em> before attackers do.{{ end }}</h1>
+        <p class="lede" data-in="3">{{ .Params.lede | default (printf "%s at %s, working on %s." $p.role $p.employer (lower $p.focus)) }}</p>
+        <div class="hero-ctas" data-in="4">
+          <a class="btn primary" href="#s-work">Explore the work <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="/speaking/">Book a talk <span class="arr" aria-hidden="true">→</span></a>
+          <a class="hero-quiet" href="/advisory/">Advisory</a>
+        </div>
+      </div>
     </div>
   </div>
+  <div class="wrap hero-proof" data-in="5">
+    <ul class="proof-grid" aria-label="At a glance">
+      <li><span class="big">{{ len $talks }}</span><span class="label">Talks since {{ $since }}</span></li>
+      <li><span class="big">{{ $r.patent_summary.filed | default (len $r.patents) }}</span><span class="label">US patents filed · {{ len $granted }} granted, {{ $published }} published</span></li>
+      <li><span class="big"><em>Top</em> 10</span><span class="label">{{ replace $owasp.name "Machine Learning" "ML" }} · {{ lower $owasp.role }}</span></li>
+      <li><span class="big">{{ len $events }}</span><span class="label">Events · {{ len $countries }} countries</span></li>
+    </ul>
+    <p class="venues"><span class="sr-only">On stage at: </span>{{ delimit $venues " · " }}</p>
+  </div>
 </section>
-
 <section class="section band" aria-labelledby="s-map">
   <div class="wrap">
     <div class="strata-head" data-reveal>
@@ -58,10 +53,10 @@
         <span class="label"><b>§ 01</b>&nbsp; Fig. 1</span>
         <h2 id="s-map">Where my work <em>sits</em></h2>
       </div>
-      <p>The stack intelligent software runs on, from agents at the top to the kernel underneath, with the projects that live at each layer.</p>
+      <p>Platform engineering and cybersecurity across the whole stack, from agents at the top to the kernel underneath, with the projects that live at each layer.</p>
     </div>
     {{ partial "system-map.html" . }}
-    <div class="strata-foot"><span class="label">Agents → kernel</span><a class="more" href="/work/">All work</a></div>
+    <div class="strata-foot"><span class="label">Agents → kernel · security at every layer</span><a class="more" href="/work/">All work</a></div>
   </div>
 </section>
 
@@ -80,14 +75,12 @@
         <a class="card-link" href="{{ $f.RelPermalink }}" aria-label="Read case study: {{ $f.Title }}">Read case study</a>
       </div>
       {{- $sc := index (findRESubmatch `\{\{<\s*(diagram-[a-z0-9-]+)` $f.RawContent 1) 0 }}
+      {{- if $sc }}
       <figure class="feature-fig">
-        {{- if $sc }}
         {{ replace ($f.RenderString (printf "{{< %s >}}" (index $sc 1))) `tabindex="0"` "" | safeHTML }}
-        {{- else }}
-        <img src="/images/stage-bh-asia-2023-720.webp" width="720" height="561" alt="Sagar Bhure presenting at Black Hat Asia 2023" loading="lazy" decoding="async">
-        {{- end }}
         <figcaption class="cap"><span class="label">Fig. 2 — {{ $f.Title }}</span><span class="label">Diagram</span></figcaption>
       </figure>
+      {{- end }}
     </article>
     <ul class="wcards">
       {{- range $i, $w := first 3 (after 1 .) }}
@@ -110,15 +103,18 @@
   {{- $key := lower (substr .title 0 24) }}
   {{- if not (in $seen $key) }}{{ $sel = $sel | append . }}{{ $seen = $seen | append $key }}{{ end }}
 {{- end }}
-<section class="section tint" aria-labelledby="s-talks">
+<section class="section" aria-labelledby="s-talks">
   <div class="wrap">
-    {{ partial "sec-top.html" (dict "num" "03" "title" "Talks" "id" "s-talks" "note" (printf "%d appearances since %d, from main-track briefings to Arsenal demos and trainings." (len $talks) $since) "more" "/speaking/" "moreLabel" "All talks and interviews") }}
+    {{ partial "sec-top.html" (dict "num" "03" "title" "Talks" "id" "s-talks" "note" (printf "%d appearances since %d, from main-track briefings to Arsenal demos and trainings." (len $talks) $since) "more" "/speaking/" "moreLabel" "All talks") }}
     {{- with $sel }}{{ $t := index . 0 }}
-    <article class="talk-feature" data-reveal>
+    {{- $photo := and (eq $t.event "Black Hat India") (eq $t.year 2026) }}
+    <article class="talk-feature{{ if not $photo }} solo{{ end }}" data-reveal>
+      {{- if $photo }}
       <figure class="photo">
-        <img src="/images/stage-bh-asia-2023-1033.webp" srcset="/images/stage-bh-asia-2023-720.webp 720w, /images/stage-bh-asia-2023-1033.webp 1033w" sizes="(min-width: 1240px) 680px, (min-width: 881px) 55vw, 100vw" width="1033" height="805" alt="Sagar Bhure presenting at Black Hat Asia 2023" loading="lazy" decoding="async">
-        <figcaption>Black Hat Asia, Singapore, 2023</figcaption>
+        <img src="/images/bh-india-2026-title-800.webp" srcset="/images/bh-india-2026-title-480.webp 480w, /images/bh-india-2026-title-800.webp 800w" sizes="(min-width: 1100px) 640px, (min-width: 881px) 56vw, 100vw" width="800" height="533" alt="Sagar Bhure on stage at Black Hat India 2026, beside the title slide of his briefing “One Agent to Own Them All: Lateral Movement and Persistence in Autonomous Agent Swarms”." loading="lazy" decoding="async">
+        <figcaption class="label">Black Hat India 2026 · Briefings · Bengaluru</figcaption>
       </figure>
+      {{- end }}
       <div>
         <p class="kicker label"><b>Latest · {{ $t.year }}</b><span>{{ partial "kind-label.html" $t.kind }}</span></p>
         <h3>{{ $t.title }}</h3>
@@ -141,12 +137,22 @@
   </div>
 </section>
 
+{{- $videos := where (partial "videos.html" (slice "UxWu7d58CgE")) "featured" true }}
+{{- with $videos }}
+<section class="section tint" aria-labelledby="s-watch">
+  <div class="wrap">
+    {{ partial "sec-top.html" (dict "num" "04" "title" "Watch" "id" "s-watch" "note" "Recorded talks, demos and conversations. Links open on YouTube." "more" "/speaking/#watch" "moreLabel" "All talks & interviews") }}
+    <div class="vgrid--3">{{ partial "watch-list.html" (first 6 .) }}</div>
+  </div>
+</section>
+{{- end }}
+
 {{- $posts := first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}
 {{- with $posts }}
 <section class="section" aria-labelledby="s-writing">
   <div class="wrap">
     {{- $writingNote := "Essays on securing agents, models and the kernel." }}{{ with site.GetPage "/writing" }}{{ with .Params.lede | default .Description }}{{ $writingNote = . }}{{ end }}{{ end }}
-{{ partial "sec-top.html" (dict "num" "04" "title" "Writing" "id" "s-writing" "note" $writingNote "more" "/writing/" "moreLabel" "All writing") }}
+{{ partial "sec-top.html" (dict "num" "05" "title" "Writing" "id" "s-writing" "note" $writingNote "more" "/writing/" "moreLabel" "All writing") }}
     <ul class="wcols">
       {{- range . }}
       <li class="wcol" data-reveal>
@@ -160,9 +166,9 @@
 </section>
 {{- end }}
 
-<section class="section" aria-label="About in brief">
+<section class="section tint" aria-label="About in brief">
   <div class="wrap pull-wrap" data-reveal>
-    <p class="label"><b>§ 05</b>&nbsp; In brief</p>
+    <p class="label"><b>§ 06</b>&nbsp; In brief</p>
     <div>
       <p class="pull">{{ $p.summary }}</p>
       <a class="more" href="/about/">More about me</a>
@@ -174,7 +180,7 @@
 <section class="section band" aria-labelledby="s-cta">
   <div class="wrap">
     <div class="cta-top" data-reveal>
-      <h2 class="cta-line" id="s-cta">Working on the security of <em>intelligent systems</em>? Let's talk.</h2>
+      <h2 class="cta-line" id="s-cta">Building or securing <em>agentic systems</em>? Let's talk.</h2>
       <p>{{ with $contact }}{{ with .Params.cta }}{{ . }} {{ end }}{{ end }}Pick the subject that fits so your note reaches the right pile.</p>
     </div>
     {{ partial "contact-routes.html" (dict "advisory" false) }}
