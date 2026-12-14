@@ -3,14 +3,14 @@
 {{- $home := site.Home.Permalink -}}
 # {{ $p.name }}
 
-> {{ $p.summary | plainify | replaceRE `\s+` " " | strings.TrimSpace }} {{ $p.role }} at {{ $p.employer }} ({{ $p.employerTeam }}), based in {{ $p.location }}.
+> {{ $p.summary | plainify | replaceRE `\s+` " " | strings.TrimSpace }} {{ $p.role }} at {{ $p.employer }}, based in {{ $p.location }}.
 
 This file follows the llms.txt convention. Everything here is generated from the same data as the website at {{ $home }}; the HTML pages are canonical.
 
 ## About
 
 - [About]({{ "about/" | absURL }}): background, focus areas and how I work.
-- Current role: {{ $p.role }}, {{ $p.employer }}, {{ $p.employerTeam }}.
+- Current role: {{ $p.role }}, {{ $p.employer }}. Focus: {{ $p.focus }}.
 {{- range $p.experience }}
 - {{ .role }}, {{ .org }}{{ with .team }} ({{ . }}){{ end }}, {{ .from }}–{{ .to }}: {{ .note }}
 {{- end }}
@@ -29,6 +29,9 @@ This file follows the llms.txt convention. Everything here is generated from the
 ## Research
 
 - [Research overview]({{ "research/" | absURL }})
+{{- with $r.patent_summary }}
+- US patent applications filed: {{ .filed }} in total ({{ len (where $r.patents "status" "Granted") }} granted, {{ len (where $r.patents "status" "!=" "Granted") }} published applications listed below). {{ .note }}
+{{- end }}
 {{- range $r.patents }}
 - [{{ .id }}: {{ .title }}]({{ .url }}): patent; {{ .status }}; {{ .year }}; assignee {{ .assignee }}{{ with .coinventors }}; co-inventor {{ . }}{{ end }}
 {{- end }}
@@ -46,10 +49,10 @@ This file follows the llms.txt convention. Everything here is generated from the
 
 - [Speaking]({{ "speaking/" | absURL }}): talks, trainings and Arsenal demos.
 {{- range hugo.Data.talks }}
-- {{ .year }} · {{ .event }}{{ with .location }}, {{ . }}{{ end }} · {{ .kind }}: "{{ .title }}"{{ range .links }} [{{ .label }}]({{ .url }}){{ end }}
+- {{ with .year }}{{ . }} · {{ end }}{{ .event }}{{ with .location }}, {{ . }}{{ end }} · {{ .kind }}: "{{ .title }}"{{ range .links }} [{{ .label }}]({{ .url }}){{ end }}
 {{- end }}
 {{- range hugo.Data.media }}
-- {{ .year }} · {{ .outlet }} · {{ .kind }}: "{{ .title }}"{{ range .links }} [{{ .label }}]({{ .url }}){{ end }}
+- {{ with .year }}{{ . }} · {{ end }}{{ .outlet }} · {{ .kind }}: "{{ .title }}"{{ range .links }} [{{ .label }}]({{ .url }}){{ end }}
 {{- end }}
 
 ## Writing
