@@ -1,10 +1,10 @@
 {{- /* "Where my work sits": the stack intelligent software runs on, as full-width strata with linked work per layer. */ -}}
 {{- $layers := slice
-  (dict "id" "agents" "name" "Agents" "what" "Multi-agent systems, delegation and shared memory" "href" "/speaking/" "hrefLabel" "Talks on multi-agent security")
-  (dict "id" "models" "name" "Models" "what" "Adversarial ML and detector robustness" "href" "/research/" "hrefLabel" "Adversarial ML research")
-  (dict "id" "apps" "name" "Applications & APIs" "what" "Search, retrieval and post-quantum tooling" "href" "/work/" "hrefLabel" "Work")
-  (dict "id" "network" "name" "Network" "what" "DNS security and traffic classification" "href" "/research/" "hrefLabel" "DNS-security patents")
-  (dict "id" "kernel" "name" "Kernel" "what" "eBPF observability and enforcement" "href" "https://owasp.org/projects/ebpfshield/" "hrefLabel" "OWASP eBPFShield")
+  (dict "id" "agents" "name" "Agents" "what" "Agentic security: delegation, trust and shared memory in multi-agent systems" "href" "/speaking/" "hrefLabel" "Talks on multi-agent security")
+  (dict "id" "models" "name" "Models" "what" "AI security: adversarial ML and detector robustness" "href" "/research/" "hrefLabel" "Adversarial ML research")
+  (dict "id" "apps" "name" "Platform & APIs" "what" "Retrieval platform, search and post-quantum tooling" "href" "/work/" "hrefLabel" "Work")
+  (dict "id" "network" "name" "Network" "what" "Network security: DNS threat detection and traffic classification" "href" "/research/" "hrefLabel" "DNS-security patents")
+  (dict "id" "kernel" "name" "Kernel" "what" "Runtime security: eBPF observability and enforcement" "href" "https://owasp.org/projects/ebpfshield/" "hrefLabel" "OWASP eBPFShield")
 }}
 {{- $work := where site.RegularPages "Section" "work" }}
 <ol class="strata" aria-label="The stack, top to bottom, with related work">
