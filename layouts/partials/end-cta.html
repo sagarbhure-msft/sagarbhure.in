@@ -1,0 +1,12 @@
+{{- /* End-of-page next step. Context: dict "line" (serif, markdown), "note" (optional), "subject" (mailto subject), "label" (mailto button text) */ -}}
+{{- $email := hugo.Data.profile.email | default site.Params.email }}
+<aside class="wrap end-cta" aria-label="Next step">
+  <div>
+    <p class="end-cta-line">{{ .line | markdownify }}</p>
+    {{- with .note }}<p class="end-cta-note">{{ . }}</p>{{ end }}
+  </div>
+  <div class="end-cta-go">
+    <a class="btn primary btn-accent" href="{{ printf "mailto:%s?subject=%s" $email (.subject | urlquery) | safeURL }}">{{ .label }} <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn" href="/contact/">All contact routes</a>
+  </div>
+</aside>

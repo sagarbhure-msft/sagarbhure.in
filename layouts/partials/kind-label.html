@@ -1,2 +1,2 @@
-{{- $m := dict "briefing" "Briefing" "talk" "Talk" "arsenal" "Arsenal" "workshop" "Workshop" "training" "Training" "interview" "Interview" "podcast" "Podcast" "video" "Video" -}}
+{{- $m := dict "briefing" "Briefing" "talk" "Talk" "arsenal" "Arsenal" "workshop" "Workshop" "training" "Training" "interview" "Interview" "podcast" "Podcast" "video" "Video" "demo" "Demo" -}}
 {{- index $m . | default (. | humanize) -}}
