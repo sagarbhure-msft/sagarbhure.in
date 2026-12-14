@@ -1,4 +1,14 @@
 # Patents, open-source research leadership, and other research outputs.
+# Applications filed in total. Only granted and published ones are listed below;
+# unpublished filings are counted here and never described.
+patent_summary:
+  filed: 6
+  granted: 1
+  published: 2
+  unpublished: 3
+  public: 3
+  note: "Six US patent applications filed in total: one granted, two published applications (one a continuation), and three filed but not yet published."
+
 patents:
   - id: US12341786B1
     title: "Detecting Malicious DNS Requests Using Machine Learning"
@@ -7,7 +17,7 @@ patents:
     assignee: F5, Inc.
     url: "https://patents.google.com/patent/US12341786B1/en"
   - id: US20250294038A1
-    title: "Detecting Malicious DNS Requests Using Machine Learning"
+    title: "Detecting Malicious DNS Requests Using Machine Learning (continuation)"
     status: Published application (continuation)
     year: 2025
     assignee: F5, Inc.
@@ -33,9 +43,9 @@ open_source:
     repo: "https://github.com/sagarbhure/eBPFShield"
     work: /work/ebpfshield/
   - name: OWASP Machine Learning Security Verification Standard (MLSVS)
-    role: Contributor
-    note: "A verification standard for building and testing secure machine learning systems."
-    url: "https://owasp.org/www-project-machine-learning-security-verification-standard/"
+    role: Project leader
+    note: "A verification standard for building and testing secure machine learning systems. Listed as a project leader on the OWASP project page."
+    url: "https://owasp.org/projects/machine-learning-security-verification-standard"
 
 research_threads:
   - id: agentic
@@ -56,10 +66,9 @@ research_threads:
 
 awards:
   - year: 2026
-    title: Microsoft Pinnacle FY26 Innovation Award
-    note: "For Chronos."
-  - year: null
-    title: Microsoft Patent Awards
+    title: Microsoft Pinnacle Innovation Award, FY26
+    note: "Chronos (team award)."
+  - title: Microsoft Patent Awards
     note: "Microsoft's internal recognition for patent filings."
 
 education:
