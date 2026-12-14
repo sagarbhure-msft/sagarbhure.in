@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{ partial "page-head.html" . }}
+<section class="section" aria-labelledby="s-adv">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Engagements" "id" "s-adv" "note" "Selectively available, subject to conflict review.") }}
+    <div>
+      <div class="prose">{{ .Content }}</div>
+      <div class="notice" role="note">
+        <p class="label"><b>Before you write</b></p>
+        <ul>
+          <li>Advisory work is in a personal capacity. It does not imply endorsement by, or access to, my employer.</li>
+          <li>Every request goes through conflict review first, and I may decline.</li>
+          <li>Please do not send confidential or proprietary details in a first message. A short description of the problem is enough.</li>
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="{{ printf "mailto:%s?subject=%s" $p.email "Advisory%20inquiry" | safeURL }}">Email: Advisory inquiry</a>
+        <a class="btn" href="/contact/">Other routes</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

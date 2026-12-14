@@ -1,0 +1,71 @@
+<figure class="diagram">
+<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Agent swarm threat model, scrollable">
+<svg viewBox="0 0 800 470" style="min-width:620px" role="img" aria-labelledby="swarm-t swarm-d" xmlns="http://www.w3.org/2000/svg">
+<title id="swarm-t">Threat model for a planner, worker and reviewer agent swarm</title>
+<desc id="swarm-d">A user task enters a planner agent, which delegates to three worker agents and holds delegated capability over privileged tools. A reviewer agent checks worker output before a decision is acted on. All agents share a memory or context store inside a single trust domain. Numbered attacker path: one, untrusted content injects into a worker; two, the worker writes into shared memory, which persists; three, other agents read the poisoned memory back; four, agreement between agents that consumed the same input is accepted by the reviewer as corroboration and becomes an action.</desc>
+<defs>
+<marker id="swarm-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="swarm-mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+
+<rect class="box" x="20" y="50" width="172" height="56" rx="3"/>
+<text x="30" y="74">User task</text>
+<text class="s" x="30" y="92">goal, permissions</text>
+
+<rect class="box hi" x="20" y="160" width="172" height="56" rx="3"/>
+<text x="30" y="184">Untrusted input</text>
+<text class="s" x="30" y="202">page, file, tool output</text>
+
+<rect class="zone" x="200" y="16" width="420" height="390" rx="4"/>
+<text class="z" x="214" y="36">AGENT SWARM · ONE TRUST DOMAIN</text>
+
+<rect class="box" x="325" y="50" width="170" height="56" rx="3"/>
+<text x="337" y="74">Planner</text>
+<text class="s" x="337" y="92">decomposes, delegates</text>
+
+<rect class="box hi" x="220" y="160" width="120" height="56" rx="3"/>
+<text x="232" y="184">Worker A</text>
+<text class="s" x="232" y="202">reads the input</text>
+<rect class="box" x="350" y="160" width="120" height="56" rx="3"/>
+<text x="362" y="184">Worker B</text>
+<rect class="box" x="480" y="160" width="120" height="56" rx="3"/>
+<text x="492" y="184">Worker C</text>
+
+<rect class="box" x="325" y="270" width="170" height="56" rx="3"/>
+<text x="337" y="294">Reviewer</text>
+<text class="s" x="337" y="312">checks agreement</text>
+
+<rect class="box hi" x="220" y="346" width="380" height="44" rx="3"/>
+<text x="232" y="373">Shared memory / context store</text>
+
+<rect class="box" x="640" y="160" width="146" height="56" rx="3"/>
+<text x="654" y="184">Privileged tools</text>
+<text class="s" x="654" y="202">APIs, code, data</text>
+<rect class="box" x="640" y="270" width="146" height="56" rx="3"/>
+<text x="654" y="294">Action</text>
+<text class="s" x="654" y="312">taken on output</text>
+
+<path class="ln" d="M192,78 H325" marker-end="url(#swarm-m)"/>
+<path class="ln hi" d="M192,188 H220" marker-end="url(#swarm-mh)"/>
+<text class="a" x="176" y="232">1 inject</text>
+<path class="ln" d="M370,106 L290,160" marker-end="url(#swarm-m)"/>
+<path class="ln" d="M410,106 V160" marker-end="url(#swarm-m)"/>
+<path class="ln" d="M450,106 L530,160" marker-end="url(#swarm-m)"/>
+<path class="ln" d="M495,78 H713 V160" marker-end="url(#swarm-m)"/>
+<text class="s" x="628" y="70">delegated capability</text>
+<path class="ln hi" d="M250,216 V346" marker-end="url(#swarm-mh)"/>
+<text class="a" x="258" y="290">2 persist</text>
+<path class="ln" d="M300,216 L360,270" marker-end="url(#swarm-m)"/>
+<path class="ln" d="M410,216 V270" marker-end="url(#swarm-m)"/>
+<path class="ln" d="M540,216 L460,270" marker-end="url(#swarm-m)"/>
+<path class="ln hi" d="M570,346 V216" marker-end="url(#swarm-mh)"/>
+<text class="a" x="578" y="262">3</text>
+<path class="ln hi" d="M495,298 H640" marker-end="url(#swarm-mh)"/>
+<text class="a" x="500" y="290">4 agree</text>
+
+<text class="s" x="20" y="436">1 injection into one over-trusted agent · 2 persistence through shared memory</text>
+<text class="s" x="20" y="456">3 lateral spread when other agents read it back · 4 agreement mistaken for independent evidence</text>
+</svg>
+</div>
+<figcaption>{{ with .Get "caption" }}{{ . }}{{ else }}The threat model I use to frame the research questions. It describes where trust is assumed, not measured results.{{ end }}</figcaption>
+</figure>

@@ -1,0 +1,47 @@
+{{- /* Interactive "system map": the stack intelligent software runs on, with related work per layer. */ -}}
+{{- $layers := slice
+  (dict "id" "agents" "name" "Agents" "tag" "Agent-swarm security" "href" "/speaking/" "hrefLabel" "Talks on multi-agent security")
+  (dict "id" "models" "name" "Models" "tag" "OWASP ML Top 10 · deepfake detectors" "href" "/research/" "hrefLabel" "Adversarial ML research")
+  (dict "id" "apps" "name" "Applications & APIs" "tag" "Windows Search · pyoqs_sdk" "href" "/work/" "hrefLabel" "Work")
+  (dict "id" "network" "name" "Network" "tag" "Malicious-DNS detection patent" "href" "/research/" "hrefLabel" "DNS-security patents")
+  (dict "id" "kernel" "name" "Kernel" "tag" "eBPFShield" "href" "https://owasp.org/projects/ebpfshield/" "hrefLabel" "OWASP eBPFShield")
+}}
+{{- $work := where site.RegularPages "Section" "work" }}
+<figure class="figure sysmap" data-sysmap aria-labelledby="sysmap-cap">
+  <svg class="stack" viewBox="0 0 340 318" role="img" aria-labelledby="sysmap-title sysmap-desc">
+    <title id="sysmap-title">The stack, top to bottom</title>
+    <desc id="sysmap-desc">Five layers: agents, models, applications and APIs, network and kernel. Each is annotated with related work.</desc>
+    <line class="wire" x1="22" y1="30" x2="22" y2="282"/>
+    {{- range $i, $l := $layers }}
+    {{- $y := add 4 (mul $i 62) }}
+    <g class="layer" data-layer="{{ $l.id }}">
+      <rect x="0.5" y="{{ $y }}.5" width="339" height="51" rx="3"/>
+      <circle class="dot" cx="22" cy="{{ add $y 26 }}" r="3"/>
+      <text class="n" x="40" y="{{ add $y 22 }}">{{ $l.name | upper }}</text>
+      <text class="tag" x="40" y="{{ add $y 39 }}">{{ $l.tag }}</text>
+      <text class="ix" x="326" y="{{ add $y 22 }}" text-anchor="end">L{{ sub 5 $i }}</text>
+    </g>
+    {{- end }}
+  </svg>
+  <div class="map-keys" role="group" aria-label="Highlight a layer">
+    {{- range $i, $l := $layers }}
+    <button type="button" data-layer="{{ $l.id }}" aria-pressed="false" aria-controls="sysmap-detail">{{ $l.name }}</button>
+    {{- end }}
+  </div>
+  <ul class="map-detail" id="sysmap-detail" aria-live="polite">
+    {{- range $l := $layers }}
+    {{- $rel := where $work "Params.layer" $l.id }}
+    <li data-layer="{{ $l.id }}">
+      <span class="label">{{ $l.name }}</span>
+      <span class="map-links">
+      {{- if $rel }}
+        {{- range $j, $p := $rel.ByWeight }}{{ if $j }}<span aria-hidden="true"> · </span>{{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end }}
+      {{- else }}
+        <a href="{{ $l.href }}">{{ $l.hrefLabel }}</a>
+      {{- end }}
+      </span>
+    </li>
+    {{- end }}
+  </ul>
+  <figcaption id="sysmap-cap"><span class="label">Fig. 1 — Where my work sits</span><span class="label">Agents → kernel</span></figcaption>
+</figure>

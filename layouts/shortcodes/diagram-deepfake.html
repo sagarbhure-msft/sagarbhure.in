@@ -1,0 +1,37 @@
+<figure class="diagram">
+<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Deepfake detector resilience tool diagram, scrollable">
+<svg viewBox="0 0 800 250" style="min-width:600px" role="img" aria-labelledby="dfr-t dfr-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dfr-t">Deepfake Detector Resilience tool structure</title>
+<desc id="dfr-d">A PyTorch deepfake detector is loaded and evaluated on a dataset. A white-box attack module, which uses the detector's gradients, and a black-box attack module, which only queries it, each generate adversarial images. An evaluation module compares detector metrics on clean and adversarial inputs.</desc>
+<defs>
+<marker id="dfr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dfr-mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+
+<rect class="box" x="20" y="96" width="180" height="56" rx="3"/>
+<text x="32" y="120">Detector</text>
+<text class="s" x="32" y="138">PyTorch model + dataset</text>
+
+<rect class="box hi" x="260" y="30" width="200" height="56" rx="3"/>
+<text x="272" y="54">White-box attack</text>
+<text class="s" x="272" y="72">full model access</text>
+
+<rect class="box hi" x="260" y="162" width="200" height="56" rx="3"/>
+<text x="272" y="186">Black-box attack</text>
+<text class="s" x="272" y="204">query access only</text>
+
+<rect class="box" x="560" y="96" width="220" height="56" rx="3"/>
+<text x="572" y="120">Evaluation</text>
+<text class="s" x="572" y="138">clean vs adversarial metrics</text>
+
+<path class="ln" d="M200,112 L260,58" marker-end="url(#dfr-m)"/>
+<path class="ln" d="M200,136 L260,190" marker-end="url(#dfr-m)"/>
+<path class="ln hi" d="M460,58 L560,112" marker-end="url(#dfr-mh)"/>
+<path class="ln hi" d="M460,190 L560,136" marker-end="url(#dfr-mh)"/>
+<text class="a" x="472" y="44">adversarial images</text>
+<path class="ln" d="M110,152 V236 H670 V152" marker-end="url(#dfr-m)"/>
+<text class="s" x="300" y="230">baseline evaluation on clean data</text>
+</svg>
+</div>
+<figcaption>{{ with .Get "caption" }}{{ . }}{{ else }}How the Deepfake Detector Resilience tool is organized, following the structure in its README.{{ end }}</figcaption>
+</figure>

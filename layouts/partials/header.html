@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" {{ if .IsHome }}aria-current="page"{{ end }}>Sagar Bhure<span>.</span></a>
+    <div class="head-tools">
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        {{- $page := . }}
+        {{- range site.Menus.main }}
+        {{- $cur := "" }}
+        {{- if $page.IsMenuCurrent "main" . }}{{ $cur = "page" }}{{ else if $page.HasMenuCurrent "main" . }}{{ $cur = "true" }}{{ end }}
+        <a href="{{ .URL }}"{{ with $cur }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+      </nav>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch theme">
+        <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

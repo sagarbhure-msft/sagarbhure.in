@@ -1,0 +1,70 @@
+# Patents, open-source research leadership, and other research outputs.
+patents:
+  - id: US12341786B1
+    title: "Detecting Malicious DNS Requests Using Machine Learning"
+    status: Granted
+    year: 2025
+    assignee: F5, Inc.
+    url: "https://patents.google.com/patent/US12341786B1/en"
+  - id: US20250294038A1
+    title: "Detecting Malicious DNS Requests Using Machine Learning"
+    status: Published application (continuation)
+    year: 2025
+    assignee: F5, Inc.
+    url: "https://patents.google.com/patent/US20250294038A1/en"
+  - id: US20240223533A1
+    title: "System and Methods for Filtering in Oblivious Deployments and Devices Thereof"
+    status: Published application
+    year: 2024
+    assignee: F5, Inc.
+    coinventors: "Ravi Sankar Mantha"
+    url: "https://patents.google.com/patent/US20240223533A1/en"
+
+open_source:
+  - name: OWASP Machine Learning Security Top 10
+    role: Initial author and co-lead
+    note: "Co-led with Shain Singh and Ben Kereopa-Yorke. A community taxonomy of the ten most critical attack classes against machine learning systems."
+    url: "https://owasp.org/projects/machine-learning-security-top-ten/"
+    work: /work/owasp-ml-security-top-10/
+  - name: OWASP eBPFShield
+    role: Project lead
+    note: "Kernel-level network security monitoring with eBPF: DNS monitoring and IP intelligence against threat feeds."
+    url: "https://owasp.org/projects/ebpfshield/"
+    repo: "https://github.com/sagarbhure/eBPFShield"
+    work: /work/ebpfshield/
+  - name: OWASP Machine Learning Security Verification Standard (MLSVS)
+    role: Contributor
+    note: "A verification standard for building and testing secure machine learning systems."
+    url: "https://owasp.org/www-project-machine-learning-security-verification-standard/"
+
+research_threads:
+  - id: agentic
+    title: Security of autonomous and multi-agent systems
+    note: "Lateral movement, persistence and consensus failures when agents delegate to and corroborate each other."
+  - id: adversarial
+    title: Adversarial machine learning
+    note: "White and black box attacks against deepfake detectors and face recognition SDKs."
+  - id: supply-chain
+    title: AI supply-chain security
+    note: "Where models, datasets and dependencies enter a system, and what verification looks like."
+  - id: retrieval
+    title: Intelligent information retrieval
+    note: "Semantic search, adaptive indexing and on-device AI at operating-system scale."
+  - id: crypto
+    title: Applied and post-quantum cryptography
+    note: "Practical post-quantum primitives for developers, and privacy-preserving computation."
+
+awards:
+  - year: 2026
+    title: Microsoft Pinnacle FY26 Innovation Award
+    note: "For Chronos."
+  - year: null
+    title: Microsoft Patent Awards
+    note: "Microsoft's internal recognition for patent filings."
+
+education:
+  - school: Indian Institute of Technology Kanpur
+    degree: "Dual degree (B.Tech and M.Tech), Aerospace Engineering"
+    years: "2012 – 2017"
+    note: "Thesis on dispersion analysis of composites and porous scaffold architecture using digital image processing."
+    url: "https://github.com/sagarbhure/MasterThesis"

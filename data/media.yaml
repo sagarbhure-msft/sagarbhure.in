@@ -1,0 +1,20 @@
+# Interviews, podcasts and media. Verified public URLs only.
+- year: 2024
+  outlet: ITSPmagazine · Redefining CyberSecurity
+  kind: podcast
+  title: "Hacking Deepfake Image Detection Systems: a SecTor 2024 conversation with Sean Martin"
+  links:
+    - {label: Listen and transcript, url: "https://www.itspmagazine.com/blog?p=hacking-deepfake-image-detection-system-with-white-and-black-box-attacks-a-sector-cybersecurity-conference-toronto-2024-conversation-with-sagar-bhure-on-location-coverage-with-sean"}
+    - {label: Video, url: "https://www.youtube.com/watch?v=dlM-QGqi8ys", video: true}
+- year: 2024
+  outlet: F5 DevCentral at SecTor
+  kind: video
+  title: "Hacking deepfake image detectors, and the OWASP ML Top 10"
+  links:
+    - {label: Watch, url: "https://www.youtube.com/watch?v=CwmqcCF-rZ4", video: true}
+- year: 2024
+  outlet: ThatOneSecGuy's Podcast · Episode 10
+  kind: podcast
+  title: "Machine learning security"
+  links:
+    - {label: Watch, url: "https://www.youtube.com/watch?v=zjUEm7D0KEM", video: true}

@@ -1,0 +1,14 @@
+{{- /* One work page as a .work-item. Context: dict "p" (page), "n" (index, 1-based), optional "h" (heading tag, default h3) */ -}}
+{{- $p := .p }}
+{{- $h := .h | default "h3" }}
+<li class="work-item">
+  <span class="n" aria-hidden="true">{{ printf "%02d" .n }}</span>
+  <div>
+    {{ printf "<%s>" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $h | safeHTML }}
+    {{- with $p.Summary }}<p>{{ . | plainify | safeHTML }}</p>{{ end }}
+    {{- with $p.Params.stack }}
+    <ul class="chips" aria-label="Stack">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+  </div>
+  <p class="meta">{{ with $p.Params.kind }}<span class="accent">{{ . }}</span>{{ end }}{{ with $p.Params.years }}<br>{{ . }}{{ end }}</p>
+</li>

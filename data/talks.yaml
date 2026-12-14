@@ -1,0 +1,140 @@
+# Verified talks and appearances. Source of truth for /speaking, home page, JSON-LD and llms.txt.
+# Only add entries confirmed by a public URL. kind: briefing | talk | arsenal | workshop | training | interview | podcast | video
+- year: 2026
+  event: Black Hat India
+  location: Bengaluru, India
+  kind: briefing
+  title: "One Agent to Own Them All: Lateral Movement and Persistence in Autonomous Agent Swarms"
+  topics: [agentic-ai, ai-security]
+  featured: true
+  links:
+    - {label: Schedule, url: "https://www.blackhat-india.com/briefings-schedule"}
+    - {label: Announcement, url: "https://www.linkedin.com/posts/blackhat-india_blackhatindia-bhindia-infosec-activity-7495034187943706624-ZaPc"}
+- year: 2026
+  event: BSides Mumbai
+  location: Mumbai, India
+  kind: talk
+  title: "The Corroboration Trap: Consensus Laundering in Multi-Agent AI"
+  topics: [agentic-ai, ai-security]
+  featured: true
+  links:
+    - {label: Schedule, url: "https://www.bsidesmumbai.in/schedule"}
+- year: 2025
+  event: Microsoft BlueHat India
+  location: Hyderabad, India
+  kind: talk
+  title: "Hacking Deepfake Image Detection Systems with White and Black Box Attacks"
+  topics: [adversarial-ml, ai-security]
+  featured: true
+  links:
+    - {label: Recording, url: "https://www.youtube.com/watch?v=UxWu7d58CgE", video: true}
+- year: 2024
+  event: SecTor
+  location: Toronto, Canada
+  kind: briefing
+  title: "Hacking Deepfake Image Detection System with White and Black Box Attacks"
+  topics: [adversarial-ml, ai-security]
+  featured: true
+  links:
+    - {label: Schedule, url: "https://www.blackhat.com/sector/2024/briefings/schedule/#hacking-deepfake-image-detection-system-with-white-and-black-box-attacks-40909"}
+    - {label: Code, url: "https://github.com/sagarbhure/Deepfake-Detector-Resilience"}
+- year: 2024
+  event: SecTor
+  location: Toronto, Canada
+  kind: arsenal
+  title: "eBPFShield: Unleashing the Power of eBPF for OS Kernel Exploitation and Security"
+  topics: [ebpf, network-security]
+  links:
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+- year: 2024
+  event: Black Hat Asia
+  location: Singapore
+  kind: arsenal
+  title: "eBPFShield: Unleashing the Power of eBPF for OS Kernel Exploitation and Security"
+  topics: [ebpf, network-security]
+  links:
+    - {label: Schedule, url: "https://blackhat.com/archive/asia/2024/arsenal/schedule/"}
+- year: 2024
+  event: NorthSec
+  location: Montréal, Canada
+  kind: training
+  title: "Machine Learning for Security Professionals: Building and Hacking ML Systems"
+  topics: [adversarial-ml, ai-security]
+  featured: true
+  links:
+    - {label: Schedule, url: "https://cfp.nsec.io/2024/talk/998BPC/"}
+    - {label: Materials, url: "https://github.com/sagarbhure/NorthSec-2024"}
+- year: 2024
+  event: HITCON CMT
+  location: Taipei, Taiwan
+  kind: workshop
+  title: "Machine Learning for Security Professionals: Building and Hacking ML Systems"
+  topics: [adversarial-ml, ai-security]
+  links:
+    - {label: Agenda, url: "https://hitcon.org/2024/CMT/agenda/ae836f89-3606-4715-8589-1177482e991c/"}
+    - {label: Materials, url: "https://github.com/sagarbhure/HITCON-CMT-2024"}
+- year: 2024
+  event: BSides Goa
+  location: Goa, India
+  kind: talk
+  title: "The Living Dead: Exploiting Mobile Face Recognition SDKs through Non-Deepfake Intrusions"
+  topics: [adversarial-ml, ai-security]
+  links:
+    - {label: Schedule, url: "https://www.bsidesgoa.in/schedule"}
+- year: 2024
+  event: HITB SecConf
+  kind: arsenal
+  title: "eBPFShield"
+  topics: [ebpf, network-security]
+  links:
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+- year: 2023
+  event: Black Hat USA
+  location: Las Vegas, USA
+  kind: arsenal
+  title: "eBPFShield: Unleashing the Power of eBPF for OS Kernel Exploitation and Security"
+  topics: [ebpf, network-security]
+  featured: true
+  links:
+    - {label: Schedule, url: "https://www.blackhat.com/us-23/arsenal/schedule/index.html"}
+- year: 2023
+  event: Black Hat Asia
+  location: Singapore
+  kind: arsenal
+  title: "eBPFShield: Advanced IP-Intelligence and DNS Monitoring using eBPF"
+  topics: [ebpf, network-security]
+  links:
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+- year: 2023
+  event: Black Hat Asia
+  location: Singapore
+  kind: arsenal
+  title: "Post-Quantum Cryptography Library"
+  topics: [cryptography]
+  links:
+    - {label: Demo video, url: "https://www.youtube.com/watch?v=wxPBmWPWl0U", video: true}
+    - {label: Code, url: "https://github.com/sagarbhure/pyoqs_sdk"}
+- year: 2023
+  event: Hack in Paris
+  location: Paris, France
+  kind: workshop
+  title: "Workshop presenter"
+  topics: [ai-security]
+  links:
+    - {label: Organiser note, url: "https://www.linkedin.com/posts/hack-in-paris_cybersecurity-speakers-workshoppers-activity-7113586428134993920-XMMG"}
+- year: 2023
+  event: HITB SecConf
+  kind: arsenal
+  title: "eBPFShield"
+  topics: [ebpf, network-security]
+  links:
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+- year: 2023
+  event: APISecure
+  location: Online
+  kind: talk
+  title: "Machine Learning in API Security"
+  topics: [ai-security, api-security]
+  links:
+    - {label: Slides, url: "https://www.slideshare.net/slideshow/apisecure-2023-machine-learning-in-api-security-sagar-bhure-f5/256707023"}
+    - {label: Recordings, url: "https://www.youtube.com/playlist?list=PLmEaqnTJ40OoJpRO0HceGm5XxU32CPEUh", video: true}

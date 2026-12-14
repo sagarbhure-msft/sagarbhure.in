@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{- $r := hugo.Data.research }}
+<header class="page-head page-head--split">
+  <div class="wrap split split--portrait">
+    <div>
+      <p class="label"><b>●</b>&nbsp; About</p>
+      <h1>{{ .Params.headline | default .Title }}</h1>
+      {{- with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    <figure class="portrait about-portrait">
+      <picture>
+        <source type="image/webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 981px) 340px, (min-width: 600px) 50vw, 80vw">
+        <img src="/images/portrait.jpg" width="960" height="1200" alt="Portrait of Sagar Bhure" loading="eager" decoding="async">
+      </picture>
+    </figure>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="s-story">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Journey" "id" "s-story") }}
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="s-exp">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "02" "title" "Experience" "id" "s-exp") }}
+    <ol class="timeline">
+      {{- range $p.experience }}
+      <li>
+        <span class="when">{{ .from }} – {{ if eq (lower (string .to)) "present" }}present{{ else }}{{ .to }}{{ end }}</span>
+        <h3>{{ .org }} <span class="muted role">· {{ .role }}</span></h3>
+        {{- with .team }}<p class="team label">{{ . }}</p>{{ end }}
+        {{- with .note }}<p>{{ . }}</p>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="s-edu">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "03" "title" "Education" "id" "s-edu") }}
+    <div>
+      {{ partial "education.html" $r.education }}
+      <p class="cross"><span class="label">Elsewhere</span>
+        {{- range $i, $s := $p.social }}{{ if $i }} · {{ end }}<a href="{{ $s.url }}" rel="me noopener">{{ $s.name }}</a>{{ end }}
+      </p>
+    </div>
+  </div>
+</section>
+{{ end }}

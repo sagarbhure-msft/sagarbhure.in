@@ -1,0 +1,151 @@
+{{- $p := hugo.Data.profile -}}
+{{- $r := hugo.Data.research -}}
+{{- $home := site.Home.Permalink -}}
+{{- $personId := printf "%s#person" $home -}}
+{{- $websiteId := printf "%s#website" $home -}}
+{{- $person := dict "@id" $personId -}}
+{{- $sameAs := slice -}}
+{{- range $p.social }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
+{{- $edu := slice -}}
+{{- range $r.education }}{{ $edu = $edu | append (dict "@type" "CollegeOrUniversity" "name" .school) }}{{ end -}}
+{{- $awards := slice -}}
+{{- range $r.awards }}{{ $awards = $awards | append .title }}{{ end -}}
+{{- $personNode := dict
+  "@type" "Person"
+  "@id" $personId
+  "name" $p.name
+  "givenName" "Sagar"
+  "familyName" "Bhure"
+  "url" $home
+  "image" ("images/portrait.jpg" | absURL)
+  "jobTitle" $p.role
+  "description" ($p.summary | plainify | strings.TrimSpace)
+  "worksFor" (dict "@type" "Organization" "name" $p.employer "url" "https://www.microsoft.com/")
+  "alumniOf" $edu
+  "knowsAbout" $p.knowsAbout
+  "award" $awards
+  "sameAs" $sameAs
+  "email" (printf "mailto:%s" $p.email)
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteId
+  "url" $home
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" "en"
+  "publisher" $person
+  "author" $person
+-}}
+{{- $graph := slice $personNode $website -}}
+{{- $pageId := printf "%s#webpage" .Permalink -}}
+{{- $desc := .Description | default .RawSummary | default .Params.lede | default site.Params.description | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $pageType := "WebPage" -}}
+{{- if eq .RelPermalink "/about/" }}{{ $pageType = "ProfilePage" }}
+{{- else if eq .RelPermalink "/contact/" }}{{ $pageType = "ContactPage" }}
+{{- else if and (not .IsHome) .IsBranch }}{{ $pageType = "CollectionPage" }}{{ end -}}
+{{- $webpage := dict
+  "@type" $pageType
+  "@id" $pageId
+  "url" .Permalink
+  "name" (cond .IsHome site.Title .Title)
+  "description" $desc
+  "isPartOf" (dict "@id" $websiteId)
+  "inLanguage" "en"
+-}}
+{{- if eq $pageType "ProfilePage" }}{{ $webpage = merge $webpage (dict "mainEntity" $person) }}{{ end -}}
+{{- if .IsHome }}{{ $webpage = merge $webpage (dict "about" $person) }}{{ end -}}
+{{- if not .IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) -}}
+  {{- $i := 1 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $i = add $i 1 -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $i "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $i = add $i 1 -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $i "name" .Title "item" .Permalink) -}}
+  {{- $bcId := printf "%s#breadcrumb" .Permalink -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $bcId "itemListElement" $crumbs) -}}
+  {{- $webpage = merge $webpage (dict "breadcrumb" (dict "@id" $bcId)) -}}
+{{- end -}}
+{{- $graph = $graph | append $webpage -}}
+{{- if and .IsPage (eq .Section "writing") -}}
+  {{- $post := dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" .Permalink)
+    "headline" .Title
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@id" $pageId)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" $person
+    "publisher" $person
+    "image" (site.Params.ogImage | default "/og.png" | absURL)
+    "inLanguage" "en"
+    "wordCount" .WordCount
+  -}}
+  {{- with .Params.tags }}{{ $post = merge $post (dict "keywords" .) }}{{ end -}}
+  {{- $graph = $graph | append $post -}}
+{{- else if and .IsPage (eq .Section "work") -}}
+  {{- $repo := "" -}}
+  {{- $sameLinks := slice -}}
+  {{- range .Params.links -}}
+    {{- if and (not $repo) (findRE `^https://(github\.com|gitlab\.com)/` .url) }}{{ $repo = .url }}{{ end -}}
+    {{- $sameLinks = $sameLinks | append .url -}}
+  {{- end -}}
+  {{- $work := dict
+    "@id" (printf "%s#work" .Permalink)
+    "name" .Title
+    "description" $desc
+    "url" .Permalink
+    "author" $person
+    "mainEntityOfPage" (dict "@id" $pageId)
+  -}}
+  {{- with .Params.stack }}{{ $work = merge $work (dict "keywords" .) }}{{ end -}}
+  {{- if $repo -}}
+    {{- $work = merge $work (dict "@type" "SoftwareSourceCode" "codeRepository" $repo) -}}
+  {{- else -}}
+    {{- $work = merge $work (dict "@type" "CreativeWork") -}}
+  {{- end -}}
+  {{- with $sameLinks }}{{ $work = merge $work (dict "sameAs" .) }}{{ end -}}
+  {{- $graph = $graph | append $work -}}
+{{- else if eq .RelPermalink "/speaking/" -}}
+  {{- $items := slice -}}
+  {{- $n := 0 -}}
+  {{- range hugo.Data.talks -}}
+    {{- $n = add $n 1 -}}
+    {{- $where := "" -}}{{- with .location }}{{ $where = printf ", %s" . }}{{ end -}}
+    {{- $cw := dict
+      "@type" "CreativeWork"
+      "name" .title
+      "about" (printf "%s %v" .event .year)
+      "description" (printf "%s at %s%s, %v." (humanize .kind) .event $where .year)
+      "author" $person
+    -}}
+    {{- with .links }}{{ with index . 0 }}{{ $cw = merge $cw (dict "url" .url) }}{{ end }}{{ end -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" $n "item" $cw) -}}
+  {{- end -}}
+  {{- range hugo.Data.media -}}
+    {{- $n = add $n 1 -}}
+    {{- $cw := dict
+      "@type" "CreativeWork"
+      "name" .title
+      "about" .outlet
+      "description" (printf "%s, %s, %v." (humanize .kind) .outlet .year)
+      "author" $person
+    -}}
+    {{- with .links }}{{ with index . 0 }}{{ $cw = merge $cw (dict "url" .url) }}{{ end }}{{ end -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" $n "item" $cw) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "ItemList" "@id" (printf "%s#talks" .Permalink) "name" "Talks, trainings and appearances" "numberOfItems" $n "itemListElement" $items) -}}
+{{- else if eq .RelPermalink "/research/" -}}
+  {{- $items := slice -}}
+  {{- range $i, $pt := $r.patents -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" (dict "@type" "CreativeWork" "name" $pt.title "identifier" $pt.id "url" $pt.url "creativeWorkStatus" $pt.status "creator" $person "description" (printf "Patent %s (%s, %v), assignee %s." $pt.id $pt.status $pt.year $pt.assignee))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "ItemList" "@id" (printf "%s#patents" .Permalink) "name" "Patents" "numberOfItems" (len $items) "itemListElement" $items) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

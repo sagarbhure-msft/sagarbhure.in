@@ -1,0 +1,31 @@
+# Single source of truth for identity. Used by templates, JSON-LD, llms.txt and profile.json.
+name: Sagar Bhure
+role: Senior Software Engineer
+employer: Microsoft
+employerTeam: Windows Search
+location: India
+email: sagarbhureaerospace@gmail.com
+summary: >-
+  Engineer and security researcher working on intelligent systems: search and
+  retrieval at Windows scale, AI and agent security, eBPF-based network defense,
+  and the infrastructure autonomous software will run on.
+knowsAbout:
+  - Agentic AI security
+  - Adversarial machine learning
+  - AI supply-chain security
+  - Information retrieval and semantic search
+  - eBPF and kernel observability
+  - Network and DNS security
+  - Distributed systems
+  - Applied cryptography
+social:
+  - {name: GitHub, url: "https://github.com/sagarbhure"}
+  - {name: LinkedIn, url: "https://www.linkedin.com/in/sagarbhure/"}
+  - {name: X, url: "https://x.com/infosecbhure"}
+  - {name: Microsoft Research, url: "https://www.microsoft.com/en-us/research/people/sagarbhure/"}
+  - {name: OWASP, url: "https://owasp.org/projects/machine-learning-security-top-ten/"}
+experience:
+  - {org: Microsoft, role: Senior Software Engineer, team: "Windows Search", from: "2025", to: "present", note: "Intelligent retrieval and search: adaptive indexing, on-device AI, semantic search and AI-assisted developer experiences."}
+  - {org: F5, role: Senior Software Engineer, team: "Web application and API protection", from: "2020", to: "2025", note: "Network, DNS and application security; ML-based detection. Inventor on the DNS-security patent family."}
+  - {org: Qualcomm, role: Senior Engineer, team: "Display and multimedia", from: "2019", to: "2020", note: "Android display pipeline, HIDL IPC and app security testing."}
+  - {org: PTC, role: Software Specialist, team: "Creo graphics", from: "2017", to: "2019", note: "Graphics performance in Creo, Ansys Live integration and markerless pose detection."}

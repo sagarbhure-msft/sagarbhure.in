@@ -1,0 +1,84 @@
+{{- $profile := hugo.Data.profile -}}
+{{- $isHome := .IsHome -}}
+{{- $title := "" -}}
+{{- if $isHome -}}
+  {{- $title = printf "%s — Engineer & security researcher" site.Title -}}
+{{- else -}}
+  {{- $title = printf "%s — %s" .Title site.Title -}}
+{{- end -}}
+{{- $desc := "" -}}
+{{- if $isHome -}}
+  {{- $desc = site.Params.description -}}
+{{- else -}}
+  {{- with .Description -}}{{- $desc = . -}}{{- end -}}
+  {{- if not $desc -}}{{- with .RawSummary -}}{{- $desc = . -}}{{- end -}}{{- end -}}
+  {{- if not $desc -}}{{- with .Params.lede -}}{{- $desc = . -}}{{- end -}}{{- end -}}
+  {{- if and (not $desc) .IsPage -}}{{- with .Summary -}}{{- $desc = . -}}{{- end -}}{{- end -}}
+  {{- if not $desc -}}{{- $desc = site.Params.description -}}{{- end -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 -}}
+{{- $ogType := "website" -}}
+{{- if eq .RelPermalink "/about/" -}}{{- $ogType = "profile" -}}
+{{- else if and .IsPage (eq .Section "writing") -}}{{- $ogType = "article" -}}{{- end -}}
+{{- $ogImage := site.Params.ogImage | default "/og.png" | absURL -}}
+{{- $ogAlt := printf "%s — Engineer, security researcher, intelligent systems" site.Title -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author | default site.Title }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if not hugo.IsProduction }}
+<meta name="robots" content="noindex,nofollow">
+{{- else if or .Draft (eq .Kind "404") }}
+<meta name="robots" content="noindex, follow">
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+{{- end }}
+<meta name="theme-color" content="#F4F0E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11100D" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:title" content="{{ if $isHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $ogAlt }}">
+{{- if eq $ogType "profile" }}
+<meta property="profile:first_name" content="Sagar">
+<meta property="profile:last_name" content="Bhure">
+{{- end }}
+{{- if eq $ogType "article" }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:author" content="{{ "about/" | absURL }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@infosecbhure">
+<meta name="twitter:creator" content="@infosecbhure">
+<meta name="twitter:title" content="{{ if $isHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image:alt" content="{{ $ogAlt }}">
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- with site.GetPage "/writing" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }} — Writing">
+{{- end }}{{ end }}
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="/profile.json" title="Machine-readable profile">
+{{- range $profile.social }}
+<link rel="me" href="{{ .url }}">
+{{- end }}
+{{- with $profile.email }}
+<link rel="me" href="mailto:{{ . }}">
+{{- end }}

@@ -1,0 +1,31 @@
+{{ define "main" }}
+<article>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label"><a href="/writing/">Writing</a> <span aria-hidden="true">/</span> <time datetime="{{ .Date.Format "2006-01-02" }}"><b>{{ .Date.Format "2 January 2006" }}</b></time></p>
+      <h1>{{ .Title }}</h1>
+      {{- with .RawSummary }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    </div>
+  </header>
+  <div class="wrap article-grid">
+    <aside class="article-aside" aria-label="Post details">
+      <dl>
+        <dt>Published</dt><dd>{{ .Date.Format "2 Jan 2006" }}</dd>
+        {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<dt>Updated</dt><dd>{{ .Lastmod.Format "2 Jan 2006" }}</dd>{{ end }}
+        <dt>Reading</dt><dd>{{ .ReadingTime }} min</dd>
+        {{- with .Params.tags }}<dt>Tags</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+      </dl>
+    </aside>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{- $next := .NextInSection }}{{ $prev := .PrevInSection }}
+{{- if or $next $prev }}
+<nav class="wrap pager" aria-label="More writing">
+  {{- with $next }}<a class="pager-prev" href="{{ .RelPermalink }}"><span class="label">Newer</span><span class="pager-t">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+  {{- with $prev }}<a class="pager-next" href="{{ .RelPermalink }}"><span class="label">Older</span><span class="pager-t">{{ .Title }}</span></a>{{ end }}
+</nav>
+{{- end }}
+{{ end }}

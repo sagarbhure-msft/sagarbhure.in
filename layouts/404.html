@@ -1,0 +1,24 @@
+{{ define "main" }}
+<header class="page-head">
+  <div class="wrap split split-404">
+    <div>
+      <p class="label"><b>404</b>&nbsp; Not found</p>
+      <h1>This page is not in the notebook.</h1>
+      <p class="lede">The link may be old, or the page may have moved. These are good places to start.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="/">Home</a>
+        <a class="btn" href="/work/">Work</a>
+        <a class="btn" href="/research/">Research</a>
+        <a class="btn" href="/speaking/">Speaking</a>
+      </div>
+    </div>
+    {{- $posts := first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+    {{- with $posts }}
+    <aside aria-labelledby="latest-essays">
+      <h2 class="label" id="latest-essays">Latest essays</h2>
+      {{ partial "post-list.html" . }}
+    </aside>
+    {{- end }}
+  </div>
+</header>
+{{ end }}

@@ -1,0 +1,12 @@
+{{- /* Context: research.yaml education slice */ -}}
+<ul class="timeline edu">
+  {{- range . }}
+  <li>
+    <span class="when">{{ .years }}</span>
+    <h3>{{ .school }}</h3>
+    <p>{{ .degree }}</p>
+    {{- with .note }}<p class="muted">{{ . }}</p>{{ end }}
+    {{- with .url }}<p class="links"><a href="{{ . }}" rel="noopener">Thesis repository<span aria-hidden="true"> ↗</span></a></p>{{ end }}
+  </li>
+  {{- end }}
+</ul>

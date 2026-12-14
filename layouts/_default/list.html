@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap section-body">
+  {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+  {{- if .Pages }}
+  {{ partial "post-list.html" .Pages.ByDate.Reverse }}
+  {{- end }}
+</div>
+{{ end }}

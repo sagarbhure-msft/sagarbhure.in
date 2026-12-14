@@ -1,0 +1,69 @@
+<figure class="diagram">
+<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="eBPFShield architecture diagram, scrollable">
+<svg viewBox="0 0 800 490" style="min-width:600px" role="img" aria-labelledby="ebpf-t ebpf-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ebpf-t">eBPFShield architecture</title>
+<desc id="ebpf-d">Kernel space: a kprobe on tcp_v4_connect emits connection events to a perf buffer; kprobes on tcp_sendmsg and udp_sendmsg record the process behind each port-53 socket in a hash map; a socket filter matches DNS packets, looks up the owning process in that map and emits DNS events. User space: a Python BCC program matches destination IPs against threat-intelligence feeds pulled by update_feeds.sh and applies a print, suspend, dump or kill action, and separately decodes and logs DNS queries and answers. Machine-learning IP reputation is shown as a roadmap item, not shipped.</desc>
+<defs>
+<marker id="ebpf-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ebpf-mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+
+<rect class="zone" x="10" y="10" width="780" height="236" rx="4"/>
+<text class="z" x="24" y="30">USER SPACE · main.py (Python + BCC)</text>
+<rect class="zone" x="10" y="266" width="780" height="214" rx="4"/>
+<text class="z" x="24" y="286">KERNEL SPACE · eBPF programs</text>
+
+<rect class="box" x="30" y="46" width="178" height="56" rx="3"/>
+<text x="42" y="70">update_feeds.sh</text>
+<text class="s" x="42" y="88">Tor, Talos lists</text>
+
+<rect class="zone" x="220" y="46" width="178" height="56" rx="3"/>
+<text x="232" y="70">ML IP reputation</text>
+<text class="s" x="232" y="88">roadmap, not shipped</text>
+
+<rect class="box" x="30" y="150" width="178" height="56" rx="3"/>
+<text x="42" y="174">ip_feeds/*.txt</text>
+<text class="s" x="42" y="192">loaded as TaggedIpList</text>
+
+<rect class="box hi" x="220" y="150" width="178" height="56" rx="3"/>
+<text x="232" y="174">process_netevent()</text>
+<text class="s" x="232" y="192">dst IP in a feed?</text>
+
+<rect class="box" x="410" y="150" width="178" height="56" rx="3"/>
+<text x="422" y="174">--block action</text>
+<text class="s" x="422" y="192">print·suspend·dump·kill</text>
+
+<rect class="box" x="600" y="150" width="178" height="56" rx="3"/>
+<text x="612" y="174">print_dns()</text>
+<text class="s" x="612" y="192">dnslib → name, pid</text>
+
+<rect class="box" x="30" y="306" width="178" height="56" rx="3"/>
+<text x="42" y="330">kprobe tcp_sendmsg</text>
+<text class="s" x="42" y="348">+ udp_sendmsg, port 53</text>
+
+<rect class="box hi" x="220" y="306" width="178" height="56" rx="3"/>
+<text x="232" y="330">kprobe</text>
+<text class="s" x="232" y="348">tcp_v4_connect</text>
+
+<rect class="box" x="600" y="306" width="178" height="56" rx="3"/>
+<text x="612" y="330">socket filter</text>
+<text class="s" x="612" y="348">dns_matching, :53, IPv4</text>
+
+<rect class="box" x="30" y="408" width="178" height="56" rx="3"/>
+<text x="42" y="432">map: proc_ports</text>
+<text class="s" x="42" y="450">5-tuple → pid/uid</text>
+
+<path class="ln" d="M119,102 V150" marker-end="url(#ebpf-m)"/>
+<path class="ln" d="M208,178 H220" marker-end="url(#ebpf-m)"/>
+<path class="ln hi" d="M398,178 H410" marker-end="url(#ebpf-mh)"/>
+<path class="ln hi" d="M309,306 V206" marker-end="url(#ebpf-mh)"/>
+<text class="a" x="318" y="232">perf: events</text>
+<path class="ln" d="M689,306 V206" marker-end="url(#ebpf-m)"/>
+<text class="s" x="681" y="232" text-anchor="end">perf: dns_events</text>
+<path class="ln" d="M119,362 V408" marker-end="url(#ebpf-m)"/>
+<path class="ln" d="M208,436 H689 V362" marker-end="url(#ebpf-m)"/>
+<text class="s" x="420" y="428">lookup owning process</text>
+</svg>
+</div>
+<figcaption>{{ with .Get "caption" }}{{ . }}{{ else }}eBPFShield as shipped in the repository: two kernel paths feeding a Python control loop. Enforcement decisions are made in user space.{{ end }}</figcaption>
+</figure>

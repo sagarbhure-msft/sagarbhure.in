@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{- $r := hugo.Data.research }}
+{{ partial "page-head.html" . }}
+{{- with .Content }}<div class="wrap section-body"><div class="prose intro">{{ . }}</div></div>{{ end }}
+
+<section class="section" aria-labelledby="s-threads">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Research threads" "id" "s-threads" "note" "Open questions I am investigating now.") }}
+    <div class="areas">
+      {{- range $i, $t := $r.research_threads }}
+      <article class="area" id="thread-{{ $t.id }}">
+        <span class="label"><b>{{ printf "%02d" (add $i 1) }}</b></span>
+        <h3>{{ $t.title }}</h3>
+        <p>{{ $t.note }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- $granted := where $r.patents "status" "Granted" }}
+{{- $apps := where $r.patents "status" "!=" "Granted" }}
+{{- $cont := 0 }}{{ range $apps }}{{ if findRE "(?i)continuation" .status }}{{ $cont = add $cont 1 }}{{ end }}{{ end }}
+<section class="section" aria-labelledby="patents">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "02" "title" "Patents" "id" "patents" "note" (printf "%d granted. %d published %s%s." (len $granted) (len $apps) (cond (eq (len $apps) 1) "application" "applications") (cond (gt $cont 0) (printf ", %d a continuation" $cont) ""))) }}
+    <div>
+      {{ partial "patents.html" $r.patents }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="open-source">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "03" "title" "Open-source leadership" "id" "open-source" "note" "Community standards and tools, mostly under OWASP.") }}
+    <div class="cards">
+      {{- range $r.open_source }}
+      <article class="card">
+        <span class="label"><b>{{ .role }}</b></span>
+        <h3><a href="{{ .url }}" rel="noopener">{{ .name }}</a></h3>
+        <p>{{ .note }}</p>
+        <p class="links">
+          <a href="{{ .url }}" rel="noopener">Project page<span aria-hidden="true"> ↗</span></a>
+          {{- with .repo }}<a href="{{ . }}" rel="noopener">Code<span aria-hidden="true"> ↗</span></a>{{ end }}
+        </p>
+        {{- with .work }}{{ with site.GetPage . }}<a class="more" href="{{ .RelPermalink }}">My contribution</a>{{ end }}{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="awards">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "04" "title" "Recognition" "id" "awards") }}
+    <div>
+      <table class="ledger">
+        <caption class="sr-only">Awards</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Award</th></tr></thead>
+        <tbody>
+        {{- range $r.awards }}
+          <tr><td class="y">{{ with .year }}{{ . }}{{ else }}<span aria-label="Year not listed">—</span>{{ end }}</td><td><div class="t">{{ .title }}</div>{{ with .note }}<div class="v">{{ . }}</div>{{ end }}</td></tr>
+        {{- end }}
+        </tbody>
+      </table>
+      <p class="cross"><span class="label">See also</span> <a href="/work/">Work</a> for projects and my contribution to each, <a href="/speaking/">Speaking</a> for talks, and <a href="/about/">About</a> for education and experience.</p>
+    </div>
+  </div>
+</section>
+
+{{ end }}

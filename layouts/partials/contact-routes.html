@@ -1,0 +1,21 @@
+{{- /* Contact routes. Context: dict "advisory" (bool: show advisory as a full route) */ -}}
+{{- $email := hugo.Data.profile.email | default site.Params.email }}
+{{- $routes := slice
+  (dict "id" "speaking" "title" "Speaking" "subject" "Speaking invitation" "note" "Conference talks, workshops, trainings and panels on AI security, agent systems and eBPF." "more" "/speaking/" "moreLabel" "Talks and speaker bio")
+  (dict "id" "research" "title" "Research collaboration" "subject" "Research collaboration" "note" "Joint investigations, papers and open-source work, including the OWASP ML Security Top 10." "more" "/research/" "moreLabel" "Research")
+}}
+{{- if .advisory }}
+{{- $routes = $routes | append (dict "id" "advisory" "title" "Advisory" "subject" "Advisory inquiry" "note" "Selectively available, subject to conflict review. Please do not send confidential details in a first message." "more" "/advisory/" "moreLabel" "How advisory works") }}
+{{- end }}
+<ul class="routes">
+  {{- range $routes }}
+  <li class="route" id="route-{{ .id }}">
+    <h3>{{ .title }}</h3>
+    <p>{{ .note }}</p>
+    <p class="route-actions">
+      <a class="btn" href="{{ printf "mailto:%s?subject=%s" $email (replace .subject " " "%20") | safeURL }}">Email: {{ .subject }}</a>
+      <a class="more" href="{{ .more }}">{{ .moreLabel }}</a>
+    </p>
+  </li>
+  {{- end }}
+</ul>

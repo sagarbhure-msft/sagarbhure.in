@@ -1,0 +1,17 @@
+# Hugo build output and caches
+/public/
+/resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# Local Hugo binaries (CI downloads a pinned, checksum-verified release)
+hugo.exe
+/hugo
+hugo.darwin
+hugo.linux
+
+# Tooling / OS
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/

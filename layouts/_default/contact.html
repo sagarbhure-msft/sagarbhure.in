@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{ partial "page-head.html" . }}
+<section class="section" aria-labelledby="s-routes">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Routes" "id" "s-routes" "note" "One email address, three subjects. Using the right one helps me reply sooner.") }}
+    <div>
+      {{ partial "contact-routes.html" (dict "advisory" true) }}
+    </div>
+  </div>
+</section>
+{{- with .Content }}
+<section class="section" aria-labelledby="s-notes">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "02" "title" "Before you write" "id" "s-notes") }}
+    <div class="prose">{{ . }}</div>
+  </div>
+</section>
+{{- end }}
+<section class="section" aria-labelledby="s-else">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (cond (ne .Content "") "03" "02") "title" "Elsewhere" "id" "s-else") }}
+    <div>
+      <dl class="contact-dl">
+        <div><dt class="label">Email</dt><dd><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></dd></div>
+        {{- range $p.social }}
+        <div><dt class="label">{{ .name }}</dt><dd><a href="{{ .url }}" rel="me noopener">{{ replaceRE `^https?://(www\.)?` "" .url | strings.TrimSuffix "/" }}</a></dd></div>
+        {{- end }}
+        <div><dt class="label">Based in</dt><dd>{{ $p.location }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+{{ end }}

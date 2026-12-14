@@ -1,0 +1,150 @@
+# Build the Hugo site and deploy it to Azure Static Web Apps.
+#   push to main        -> production (https://sagarbhure.in/)
+#   pull_request (main) -> preview environment (Free tier: max 3 at a time)
+#   PR closed           -> preview environment deleted
+#   workflow_dispatch   -> manual rebuild/redeploy of the selected ref
+# Required secret: AZURE_STATIC_WEB_APPS_API_TOKEN (SWA deployment token).
+name: Azure Static Web Apps CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write # SWA action comments the preview URL on the PR
+
+concurrency:
+  group: swa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  HUGO_VERSION: "0.172.2"
+  # sha256 of hugo_extended_0.172.2_linux-amd64.tar.gz, copied from the upstream
+  # hugo_0.172.2_checksums.txt. Update both values together when bumping Hugo.
+  HUGO_SHA256: "8f27e562529248dad36756f6f21a9b9564bf0bfa0e6e1c7157c35c8469e32980"
+  PROD_BASE_URL: "https://sagarbhure.in/"
+
+jobs:
+  build_and_deploy:
+    name: Build and deploy
+    # Skip closed PRs (handled below) and PRs from forks (no access to secrets).
+    if: >-
+      github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+       github.event.action != 'closed' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0 # full history so Hugo's enableGitInfo / .Lastmod work
+          persist-credentials: false
+
+      - name: Install Hugo extended ${{ env.HUGO_VERSION }} (checksum-verified)
+        run: |
+          set -euo pipefail
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          tarball="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "${base}/${tarball}"
+          curl -fsSLO "${base}/hugo_${HUGO_VERSION}_checksums.txt"
+          # 1) must match the hash pinned in this file
+          echo "${HUGO_SHA256}  ${tarball}" | sha256sum -c -
+          # 2) and the hash published in the upstream checksums file
+          grep " ${tarball}\$" "hugo_${HUGO_VERSION}_checksums.txt" | sha256sum -c -
+          mkdir -p "$HOME/.local/hugo"
+          tar -xzf "${tarball}" -C "$HOME/.local/hugo" hugo
+          echo "$HOME/.local/hugo" >> "$GITHUB_PATH"
+
+      - name: Build
+        env:
+          # Production builds use the canonical domain. PR previews keep the
+          # baseURL from hugo.toml (also the production domain) because the
+          # preview hostname is only known after deploy; see docs/ARCHITECTURE.md.
+          HUGO_ENVIRONMENT: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+          TZ: UTC
+        run: |
+          set -euo pipefail
+          hugo version
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            hugo --gc --minify
+          else
+            hugo --gc --minify --baseURL "${PROD_BASE_URL}"
+          fi
+          # SWA reads staticwebapp.config.json from app_location (public/).
+          cp staticwebapp.config.json public/staticwebapp.config.json
+
+      - name: Pin CSP hashes for inline scripts
+        # The deployed CSP always matches the built HTML: hashes of executable
+        # inline <script> blocks are written into public/staticwebapp.config.json.
+        # Drift from the committed file is a warning; inline on*= handlers fail.
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/csp_hashes.py public || true
+          python3 .github/scripts/csp_hashes.py public --write public/staticwebapp.config.json
+
+      - name: Quality checks
+        run: |
+          set -euo pipefail
+          fail=0
+          for f in index.html 404.html llms.txt profile.json sitemap.xml robots.txt staticwebapp.config.json; do
+            if [ ! -s "public/$f" ]; then echo "::error::missing or empty public/$f"; fail=1; fi
+          done
+          [ "$fail" -eq 0 ] || exit 1
+          python3 -m json.tool public/profile.json > /dev/null
+          python3 -m json.tool public/staticwebapp.config.json > /dev/null
+          size=$(stat -c %s public/staticwebapp.config.json)
+          if [ "$size" -gt 20480 ]; then echo "::error::staticwebapp.config.json is ${size} bytes (SWA limit 20 KB)"; exit 1; fi
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for f in ("public/sitemap.xml", "public/index.xml"):
+              try:
+                  ET.parse(f)
+              except FileNotFoundError:
+                  continue
+          print("XML OK")
+          PY
+          count=$(find public -type f | wc -l)
+          bytes=$(du -sb public | cut -f1)
+          echo "public/: ${count} files, ${bytes} bytes (Free tier: 15,000 files, 250 MB per environment)"
+          echo "### Build output: ${count} files, $((bytes / 1024)) KiB" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy to Azure Static Web Apps
+        id: deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: public
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Report URL
+        if: always() && steps.deploy.outputs.static_web_app_url != ''
+        run: echo "Deployed to ${{ steps.deploy.outputs.static_web_app_url }}" >> "$GITHUB_STEP_SUMMARY"
+
+  close_pull_request:
+    name: Close preview environment
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Close preview environment
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
+          app_location: public

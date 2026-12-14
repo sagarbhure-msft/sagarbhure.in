@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="page-head">
+  <div class="wrap">
+    <p class="label"><a href="/work/">Work</a> <span aria-hidden="true">/</span> <b>{{ .Params.kind | default "Project" }}</b></p>
+    <h1>{{ .Title }}</h1>
+    {{- with .RawSummary }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</header>
+<div class="wrap article-grid">
+  <aside class="article-aside" aria-label="Project facts">
+    <dl>
+      {{- with .Params.role }}<dt>My role</dt><dd>{{ . }}</dd>{{ end }}
+      {{- with .Params.years }}<dt>When</dt><dd>{{ . }}</dd>{{ end }}
+      {{- with .Params.kind }}<dt>Context</dt><dd>{{ . }}</dd>{{ end }}
+      {{- with .Params.stack }}<dt>Stack</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+      {{- with .Params.links }}<dt>Links</dt><dd><ul class="aside-links">{{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .label }}<span aria-hidden="true"> ↗</span></a></li>{{ end }}</ul></dd>{{ end }}
+    </dl>
+  </aside>
+  <article class="prose">
+    {{ .Content }}
+  </article>
+</div>
+{{- $next := .NextInSection }}{{ $prev := .PrevInSection }}
+{{- if or $next $prev }}
+<nav class="wrap pager" aria-label="More work">
+  {{- with $prev }}<a class="pager-prev" href="{{ .RelPermalink }}"><span class="label">Previous</span><span class="pager-t">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+  {{- with $next }}<a class="pager-next" href="{{ .RelPermalink }}"><span class="label">Next</span><span class="pager-t">{{ .Title }}</span></a>{{ end }}
+</nav>
+{{- end }}
+{{ end }}

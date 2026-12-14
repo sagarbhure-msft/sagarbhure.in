@@ -1,0 +1,8 @@
+{{- /* Section rail. Params: num, title, id, note (optional) */ -}}
+<div class="sec-rail">
+  <div>
+    <span class="num">§ {{ .num }}</span>
+    <h2 id="{{ .id }}">{{ .title }}</h2>
+    {{- with .note }}<p>{{ . }}</p>{{ end }}
+  </div>
+</div>

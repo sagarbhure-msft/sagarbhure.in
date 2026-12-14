@@ -1,0 +1,72 @@
+<figure class="diagram">
+<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="ML lifecycle attack map, scrollable">
+<svg viewBox="0 0 812 470" style="min-width:620px" role="img" aria-labelledby="mlt-t mlt-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mlt-t">Where the OWASP Machine Learning Security Top 10 attacks hit the ML lifecycle</title>
+<desc id="mlt-d">A pipeline of six stages: data sources, training data, training, model, inference API and consumers. Pre-trained models and packages feed training. Train-time attacks: ML02 data poisoning at training data, ML06 AI supply chain attacks and ML07 transfer learning attack at pre-trained components, ML10 model poisoning at the model. Inference-time attacks: ML01 input manipulation, ML03 model inversion, ML04 membership inference and ML05 model theft at the inference API, and ML09 output integrity attack between the model and its consumers. ML08 model skewing acts on the feedback loop from production back into training data.</desc>
+<defs>
+<marker id="mlt-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="mlt-mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+
+<text class="z" x="10" y="14">TRAIN TIME</text>
+
+<text class="a" x="288" y="30">ML06</text>
+<text class="s" x="288" y="46">AI supply chain</text>
+<text class="a" x="288" y="64">ML07</text>
+<text class="s" x="288" y="80">Transfer learning</text>
+<path class="ln hi" d="M339,86 V96"/>
+<rect class="box" x="272" y="96" width="134" height="50" rx="3"/>
+<text x="284" y="118">Pre-trained</text>
+<text class="s" x="284" y="135">models, packages</text>
+<path class="ln" d="M339,146 V176" marker-end="url(#mlt-m)"/>
+
+<text class="a" x="154" y="122">ML02</text>
+<text class="s" x="154" y="138">Data poisoning</text>
+<path class="ln hi" d="M205,146 V176"/>
+
+<text class="a" x="422" y="122">ML10</text>
+<text class="s" x="422" y="138">Model poisoning</text>
+<path class="ln hi" d="M473,146 V176"/>
+
+<rect class="box" x="10" y="176" width="122" height="56" rx="3"/>
+<text x="22" y="209">Data sources</text>
+<rect class="box" x="144" y="176" width="122" height="56" rx="3"/>
+<text x="156" y="209">Training data</text>
+<rect class="box" x="278" y="176" width="122" height="56" rx="3"/>
+<text x="290" y="209">Training</text>
+<rect class="box hi" x="412" y="176" width="122" height="56" rx="3"/>
+<text x="424" y="209">Model</text>
+<rect class="box hi" x="546" y="176" width="122" height="56" rx="3"/>
+<text x="558" y="209">Inference API</text>
+<rect class="box" x="680" y="176" width="122" height="56" rx="3"/>
+<text x="692" y="209">Consumers</text>
+
+<path class="ln" d="M132,204 H144" marker-end="url(#mlt-m)"/>
+<path class="ln" d="M266,204 H278" marker-end="url(#mlt-m)"/>
+<path class="ln" d="M400,204 H412" marker-end="url(#mlt-m)"/>
+<path class="ln" d="M534,204 H546" marker-end="url(#mlt-m)"/>
+<path class="ln hi" d="M668,204 H680" marker-end="url(#mlt-mh)"/>
+
+<text class="z" x="412" y="262">INFERENCE TIME</text>
+<path class="ln hi" d="M607,232 V252"/>
+<text class="a" x="556" y="282">ML01</text>
+<text class="s" x="556" y="298">Input manipulation</text>
+<text class="a" x="556" y="318">ML03</text>
+<text class="s" x="556" y="334">Model inversion</text>
+<text class="a" x="556" y="354">ML04</text>
+<text class="s" x="556" y="370">Membership inference</text>
+<text class="a" x="556" y="390">ML05</text>
+<text class="s" x="556" y="406">Model theft</text>
+
+<path class="ln hi" d="M674,232 V252"/>
+<text class="a" x="682" y="282">ML09</text>
+<text class="s" x="682" y="298">Output integrity</text>
+
+<path class="ln" d="M796,232 V444 H24 V232" marker-end="url(#mlt-m)"/>
+<text class="s" x="34" y="438">feedback: production data flows back into training</text>
+<text class="a" x="34" y="282">ML08</text>
+<text class="s" x="34" y="298">Model skewing</text>
+</svg>
+</div>
+<figcaption>{{ with .Get "caption" }}{{ . }}{{ else }}The ten categories of the OWASP Machine Learning Security Top 10 (2023 draft), placed at the stage of the lifecycle where each one lands.{{ end }}</figcaption>
+</figure>

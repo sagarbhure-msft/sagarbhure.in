@@ -1,0 +1,38 @@
+{{- $p := hugo.Data.profile }}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <h2 class="foot-name">Sagar Bhure</h2>
+        <p class="muted foot-note">{{ site.Params.tagline }}</p>
+        {{- with $p.email }}<p><a class="foot-mail" href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+      </div>
+      <nav aria-labelledby="foot-site">
+        <p class="label" id="foot-site">Site</p>
+        <ul>
+          {{- range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+          <li><a href="/advisory/">Advisory</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-else">
+        <p class="label" id="foot-else">Elsewhere</p>
+        <ul>
+          {{- range $p.social }}<li><a href="{{ .url }}" rel="me noopener">{{ .name }}</a></li>{{ end }}
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-machine">
+        <p class="label" id="foot-machine">Machine-readable</p>
+        <ul>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/profile.json">profile.json</a></li>
+          <li><a href="/index.xml">RSS feed</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="colophon">
+      <span class="mono">&copy; {{ now.Year }} Sagar Bhure</span>
+      <span class="mono">Set in Instrument Serif, Inter and IBM Plex Mono. Built with Hugo.</span>
+    </div>
+  </div>
+</footer>

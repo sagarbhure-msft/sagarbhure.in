@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section" aria-labelledby="s-essays">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Essays" "id" "s-essays") }}
+    <div>
+      {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+      {{- $posts := .RegularPages.ByDate.Reverse }}
+      {{- if $posts }}
+      {{- range $posts.GroupByDate "2006" }}
+      <section class="year-group" aria-labelledby="y-{{ .Key }}">
+        <h3 class="label year-h" id="y-{{ .Key }}">{{ .Key }}</h3>
+        {{ partial "post-list.html" .Pages }}
+      </section>
+      {{- end }}
+      {{- else }}
+      <p>Nothing published yet. Talks and research write-ups live under <a href="/speaking/">Speaking</a> and <a href="/research/">Research</a> in the meantime.</p>
+      {{- end }}
+      <p class="cross"><span class="label">Subscribe</span> <a href="/writing/index.xml">RSS feed for writing</a></p>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,122 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{- $r := hugo.Data.research }}
+{{- $talks := hugo.Data.talks }}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label"><b>●</b>&nbsp; Engineer · Security researcher</p>
+      <h1 id="hero-title">{{ with .Params.headline }}{{ replace (htmlEscape .) "intelligent systems" "<em>intelligent systems</em>" | safeHTML }}{{ else }}I build <em>intelligent systems</em> and research how they fail.{{ end }}</h1>
+      <p class="lede">{{ with .Params.lede }}{{ . }}{{ else }}I'm Sagar Bhure, a {{ $p.role }} on {{ $p.employerTeam }} at {{ $p.employer }}. Outside that work, my research explores AI security, autonomous agents, and eBPF-based network defense.{{ end }}</p>
+      <dl class="hero-meta">
+        <div><dt>Now</dt><dd>{{ $p.employer }} · {{ $p.employerTeam }}</dd></div>
+        <div><dt>Open source</dt><dd>OWASP ML Security Top 10, co-lead</dd></div>
+        <div><dt>Speaking</dt><dd>Black Hat, SecTor, NorthSec</dd></div>
+      </dl>
+    </div>
+    <div class="hero-fig">
+      {{ partial "system-map.html" . }}
+    </div>
+  </div>
+</section>
+
+{{- $n := 0 }}
+{{- $featured := where (where site.RegularPages "Section" "work") "Params.featured" true }}
+{{- $n = add $n 1 }}
+<section class="section" aria-labelledby="s-work">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Selected work" "id" "s-work" "note" "Projects, and what I contributed to them.") }}
+    <div>
+      {{- if $featured }}
+      <ol class="work-list">
+        {{- range $i, $w := first 4 $featured.ByWeight }}
+        {{ partial "work-item.html" (dict "p" $w "n" (add $i 1)) }}
+        {{- end }}
+      </ol>
+      {{- else }}
+      <p>Case studies are being written up. Meanwhile, see <a href="/research/">research</a> and <a href="/speaking/">talks</a>.</p>
+      {{- end }}
+      <a class="more" href="/work/">All work</a>
+    </div>
+  </div>
+</section>
+
+
+{{- $n = add $n 1 }}
+<section class="section" aria-labelledby="s-areas">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Current research" "id" "s-areas" "note" "Questions I keep returning to.") }}
+    <div>
+      <ul class="topic-line">
+        {{- range $r.research_threads }}
+        <li><a href="/research/#thread-{{ .id }}">{{ .title }}</a></li>
+        {{- end }}
+      </ul>
+      <a class="more" href="/research/">Research, patents and open source</a>
+    </div>
+  </div>
+</section>
+
+{{- $n = add $n 1 }}
+<section class="section" aria-labelledby="s-talks">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Selected talks" "id" "s-talks" "note" (printf "%d appearances since %d." (len $talks) (index (sort $talks "year") 0).year)) }}
+    <div>
+      {{- $sel := slice }}{{ $seen := slice }}
+      {{- range where $talks "featured" true }}
+        {{- $key := lower (substr .title 0 24) }}
+        {{- if not (in $seen $key) }}{{ $sel = $sel | append . }}{{ $seen = $seen | append $key }}{{ end }}
+      {{- end }}
+      <table class="ledger talks">
+        <caption class="sr-only">Selected talks</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Talk</th><th scope="col">Format</th></tr></thead>
+        <tbody>
+        {{- range $sel }}
+          {{ partial "talk-row.html" (dict "t" . "year" true) }}
+        {{- end }}
+        </tbody>
+      </table>
+      <a class="more" href="/speaking/">All talks and interviews</a>
+    </div>
+  </div>
+</section>
+
+{{- $posts := first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+{{- if $posts }}
+{{- $n = add $n 1 }}
+<section class="section" aria-labelledby="s-writing">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Writing" "id" "s-writing" "note" "Notes from the lab.") }}
+    <div>
+      {{ partial "post-list.html" $posts }}
+      <a class="more" href="/writing/">All writing</a>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- $n = add $n 1 }}
+<section class="section" aria-labelledby="s-bio">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "About" "id" "s-bio") }}
+    <div class="bio-short">
+      <p class="bio-lead">{{ $p.summary }}</p>
+      {{- with $r.education }}{{ with index . 0 }}
+      {{- $orgs := slice }}{{ range after 1 $p.experience }}{{ $orgs = $orgs | append .org }}{{ end }}
+      <p class="muted">Before {{ $p.employer }}: {{ delimit $orgs ", " " and " }}. {{ .degree }}, {{ .school }}.</p>
+      {{- end }}{{ end }}
+      <a class="more" href="/about/">More about me</a>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band" aria-labelledby="s-cta">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="statement" id="s-cta">Working on the security of <em>intelligent systems</em>? I'd like to hear about it.</h2>
+      <p class="muted cta-note">Write with a specific subject so your note reaches the right pile. Advisory work is also <a href="/advisory/">selectively available</a>.</p>
+    </div>
+    {{ partial "contact-routes.html" (dict "advisory" false) }}
+  </div>
+</section>
+{{ end }}

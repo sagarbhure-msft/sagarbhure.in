@@ -1,0 +1,55 @@
+<figure class="diagram">
+<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="DNS machine learning detection flow, scrollable">
+<svg viewBox="0 0 800 330" style="min-width:600px" role="img" aria-labelledby="dnsml-t dnsml-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dnsml-t">Detecting malicious DNS requests with machine learning, as described in US12341786B1</title>
+<desc id="dnsml-d">A client sends a DNS request to a network traffic management apparatus. The apparatus extracts features from the request, such as the domain name and source address, and passes them to a machine learning model, for example a convolutional neural network trained on a corpus of known malicious and non-malicious DNS requests. If the model predicts the request is malicious, the request is blocked; otherwise it is resolved normally.</desc>
+<defs>
+<marker id="dnsml-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="dnsml-mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+
+<rect class="box" x="10" y="110" width="120" height="56" rx="3"/>
+<text x="22" y="134">Client</text>
+<text class="s" x="22" y="152">DNS request</text>
+
+<rect class="zone" x="150" y="20" width="472" height="260" rx="4"/>
+<text class="z" x="164" y="40">NETWORK TRAFFIC MANAGEMENT APPARATUS</text>
+
+<rect class="box" x="162" y="110" width="142" height="56" rx="3"/>
+<text x="174" y="134">Extract features</text>
+<text class="s" x="174" y="152">domain, source</text>
+
+<rect class="box hi" x="318" y="110" width="142" height="56" rx="3"/>
+<text x="330" y="134">ML model</text>
+<text class="s" x="330" y="152">e.g. a CNN</text>
+
+<rect class="box" x="474" y="110" width="124" height="56" rx="3"/>
+<text x="486" y="134">Malicious?</text>
+<text class="s" x="486" y="152">prediction</text>
+
+<rect class="box" x="318" y="208" width="142" height="56" rx="3"/>
+<text x="330" y="232">Labeled corpus</text>
+<text class="s" x="330" y="250">known good and bad</text>
+
+<rect class="box hi" x="646" y="50" width="146" height="56" rx="3"/>
+<text x="658" y="74">Block</text>
+<text class="s" x="658" y="92">request dropped</text>
+<rect class="box" x="646" y="170" width="146" height="56" rx="3"/>
+<text x="658" y="194">Resolve</text>
+<text class="s" x="658" y="212">normal DNS path</text>
+
+<path class="ln" d="M130,138 H162" marker-end="url(#dnsml-m)"/>
+<path class="ln" d="M304,138 H318" marker-end="url(#dnsml-m)"/>
+<path class="ln" d="M460,138 H474" marker-end="url(#dnsml-m)"/>
+<path class="ln" d="M389,208 V166" marker-end="url(#dnsml-m)"/>
+<text class="s" x="397" y="192">training</text>
+<path class="ln hi" d="M598,128 H630 V78 H646" marker-end="url(#dnsml-mh)"/>
+<text class="a" x="634" y="118">yes</text>
+<path class="ln" d="M598,148 H630 V198 H646" marker-end="url(#dnsml-m)"/>
+<text class="s" x="634" y="166">no</text>
+
+<text class="s" x="10" y="312">Abuse case named in the patent: floods of requests for fake domains that force a resolver into upstream lookups.</text>
+</svg>
+</div>
+<figcaption>{{ with .Get "caption" }}{{ . }}{{ else }}The method claimed in US12341786B1, drawn from the public patent text: receive a DNS request, classify it with a trained model, block it if malicious.{{ end }}</figcaption>
+</figure>

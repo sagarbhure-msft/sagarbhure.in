@@ -1,0 +1,119 @@
+{{ define "main" }}
+{{- $talks := hugo.Data.talks }}
+{{- $media := hugo.Data.media }}
+{{- $p := hugo.Data.profile }}
+{{- $years := slice }}{{ range $talks }}{{ $years = $years | append .year }}{{ end }}
+{{- $years = $years | uniq | sort }}
+{{- $events := slice }}{{ range $talks }}{{ $events = $events | append .event }}{{ end }}
+{{- $events = $events | uniq }}
+<header class="page-head page-head--split">
+  <div class="wrap split">
+    <div>
+      <p class="label"><b>●</b>&nbsp; Speaking</p>
+      <h1>{{ .Params.headline | default .Title }}</h1>
+      {{- with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+      <dl class="hero-meta">
+        <div><dt>Appearances</dt><dd>{{ len $talks }}</dd></div>
+        <div><dt>Events</dt><dd>{{ len $events }}</dd></div>
+        <div><dt>Since</dt><dd>{{ index $years 0 }}</dd></div>
+      </dl>
+    </div>
+    <figure class="photo stage">
+      <picture>
+        <source type="image/webp" srcset="/images/stage-bh-asia-2023-720.webp 720w, /images/stage-bh-asia-2023-1033.webp 1033w" sizes="(min-width: 981px) 40vw, calc(100vw - 40px)">
+        <img src="/images/stage-bh-asia-2023-720.webp" width="720" height="561" alt="Sagar Bhure presenting at Black Hat Asia 2023" loading="eager" decoding="async">
+      </picture>
+      <figcaption>Black Hat Asia, Singapore, 2023</figcaption>
+    </figure>
+  </div>
+</header>
+
+
+{{- $topicNames := dict "agentic-ai" "Agentic AI" "ai-security" "AI security" "adversarial-ml" "Adversarial ML" "ebpf" "eBPF" "network-security" "Network security" "cryptography" "Cryptography" "api-security" "API security" }}
+{{- $kinds := slice }}{{ range $talks }}{{ $kinds = $kinds | append .kind }}{{ end }}
+{{- $kindOrder := slice "briefing" "talk" "arsenal" "workshop" "training" }}
+{{- $topics := slice }}{{ range $talks }}{{ range .topics }}{{ $topics = $topics | append . }}{{ end }}{{ end }}
+{{- $topics = $topics | uniq }}
+<section class="section" aria-labelledby="appearances">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Appearances" "id" "appearances" "note" "Briefings are main-track conference talks. Arsenal sessions are live tool demonstrations. Workshops and trainings are hands-on.") }}
+    <div data-talks>
+      <div class="filter-bar" data-filters hidden>
+        <div class="filters" role="group" aria-label="Filter by format">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          {{- range $kindOrder }}{{ if in $kinds . }}
+          <button type="button" data-filter="kind:{{ . }}" aria-pressed="false">{{ partial "kind-label.html" . }}</button>
+          {{- end }}{{ end }}
+        </div>
+        <div class="filters" role="group" aria-label="Filter by topic">
+          {{- range $topics }}
+          <button type="button" data-filter="topic:{{ . }}" aria-pressed="false">{{ index $topicNames . | default (humanize .) }}</button>
+          {{- end }}
+        </div>
+      </div>
+      <p class="count" data-count aria-live="polite">{{ len $talks }} appearances</p>
+      <table class="ledger talks">
+        <caption class="sr-only">Talks and appearances, newest first</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Talk</th><th scope="col">Format</th></tr></thead>
+        {{- range $y := sort $years "value" "desc" }}
+        <tbody data-year="{{ $y }}">
+          {{- range $i, $t := where $talks "year" $y }}
+          {{ partial "talk-row.html" (dict "t" $t "year" (eq $i 0)) }}
+          {{- end }}
+        </tbody>
+        {{- end }}
+      </table>
+      <p class="empty" data-empty hidden>No appearances match this filter.</p>
+    </div>
+  </div>
+</section>
+
+{{- with $media }}
+<section class="section" aria-labelledby="interviews">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "02" "title" "Interviews & podcasts" "id" "interviews" "note" "Conversations recorded at or around conferences.") }}
+    <div>
+      <table class="ledger">
+        <caption class="sr-only">Interviews and podcasts</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Conversation</th><th scope="col">Format</th></tr></thead>
+        <tbody>
+        {{- range $i, $m := sort . "year" "desc" }}
+          {{ partial "talk-row.html" (dict "t" $m "year" true) }}
+        {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- $short := .Params.bio_short | default (printf "Sagar Bhure is a %s on %s at %s and a security researcher. He is the initial author and co-lead of the OWASP Machine Learning Security Top 10 and leads OWASP eBPFShield. He has presented at Black Hat USA, Asia and India, SecTor, NorthSec, HITCON and Microsoft BlueHat India." $p.role $p.employerTeam $p.employer) }}
+{{- $long := .Params.bio_long | default .Params.bio | default (printf "%s His research covers the security of autonomous and multi-agent systems, adversarial machine learning and AI supply-chain security. From 2020 to 2025 he worked at F5 on network, DNS and application security, and is an inventor on a granted US patent for detecting malicious DNS requests with machine learning. Earlier he worked at Qualcomm and PTC. He holds a dual degree (B.Tech and M.Tech) in Aerospace Engineering from IIT Kanpur." $short) }}
+<section class="section" aria-labelledby="speaker-kit">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (cond (gt (len $media) 0) "03" "02") "title" "Speaker kit" "id" "speaker-kit" "note" "For organizers. Use either bio as written.") }}
+    <div>
+    <div class="kit">
+      <div class="kit-bios">
+        <div class="bio-block">
+          <div class="bio-head"><h3 class="label">Short bio · {{ len (split $short " ") }} words</h3><button type="button" class="copy-btn" data-copy="bio-short">Copy</button></div>
+          <p id="bio-short">{{ $short }}</p>
+        </div>
+        <div class="bio-block">
+          <div class="bio-head"><h3 class="label">Long bio · {{ len (split $long " ") }} words</h3><button type="button" class="copy-btn" data-copy="bio-long">Copy</button></div>
+          <p id="bio-long">{{ $long }}</p>
+        </div>
+      </div>
+      <figure class="portrait kit-photo">
+        <img src="/images/portrait-480.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 881px) 240px, 60vw" width="480" height="600" alt="Portrait of Sagar Bhure" loading="lazy" decoding="async">
+        <figcaption><a class="btn" href="{{ .Params.headshot | default "/images/portrait.jpg" }}" download="sagar-bhure-headshot.jpg">Download headshot</a><span class="kit-meta">JPG · 960 × 1200</span></figcaption>
+      </figure>
+    </div>
+    <div class="kit-cta">
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      <p class="kit-mail">Inviting me to speak? <a href="{{ printf "mailto:%s?subject=%s" $p.email "Speaking%20invitation" | safeURL }}">Email with the subject “Speaking invitation”</a>, or see <a href="/contact/">all contact routes</a>.</p>
+    </div>
+    </div>
+  </div>
+</section>
+{{ end }}

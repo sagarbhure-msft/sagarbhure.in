@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section" aria-labelledby="s-projects">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "01" "title" "Projects" "id" "s-projects") }}
+    <div>
+      {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+      {{- $pages := .RegularPages.ByWeight }}
+      {{- if $pages }}
+      <ol class="work-list">
+        {{- range $i, $w := $pages }}
+        {{ partial "work-item.html" (dict "p" $w "n" (add $i 1) "h" "h2") }}
+        {{- end }}
+      </ol>
+      {{- else }}
+      <p>Case studies are being written up.</p>
+      {{- end }}
+      <p class="cross"><span class="label">See also</span> <a href="/research/">Research</a>: investigations, patents and open questions, kept separate from the project write-ups here.</p>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,16 @@
+{{- /* One talks.yaml / media.yaml entry as a ledger row. Context: dict "t" (entry), "year" (bool, show year cell text) */ -}}
+{{- $t := .t }}
+{{- $topics := $t.topics | default slice }}
+<tr data-kind="{{ $t.kind }}" data-topics="{{ delimit $topics " " }}">
+  <td class="y">{{ if .year }}{{ $t.year }}{{ end }}</td>
+  <td>
+    <div class="t">{{ $t.title }}</div>
+    <div class="v">{{ with $t.event }}{{ . }}{{ end }}{{ with $t.outlet }}{{ . }}{{ end }}{{ with $t.location }} · {{ . }}{{ end }}</div>
+    {{- with $t.links }}
+    <div class="links">
+      {{- range . }}<a href="{{ .url }}" rel="noopener">{{ .label }}{{ if .video }}<span class="sr-only"> (video)</span>{{ end }}<span aria-hidden="true"> ↗</span></a>{{ end }}
+    </div>
+    {{- end }}
+  </td>
+  <td class="k-col"><span class="k">{{ partial "kind-label.html" $t.kind }}</span></td>
+</tr>

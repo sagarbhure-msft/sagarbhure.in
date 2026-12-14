@@ -1,0 +1,18 @@
+{{- /* Patents ledger. Context: slice of research.yaml patents */ -}}
+<table class="ledger patents">
+  <caption class="sr-only">Patents</caption>
+  <thead><tr><th scope="col">Year</th><th scope="col">Patent</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {{- range . }}
+    <tr>
+      <td class="y">{{ .year }}</td>
+      <td>
+        <div class="t"><a href="{{ .url }}" rel="noopener">{{ .title }}</a></div>
+        <div class="v">{{ .assignee }}{{ with .coinventors }} · with {{ . }}{{ end }}</div>
+        <div class="links"><a href="{{ .url }}" rel="noopener">{{ .id }}<span aria-hidden="true"> ↗</span></a></div>
+      </td>
+      <td class="k-col"><span class="k">{{ .status }}</span></td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>

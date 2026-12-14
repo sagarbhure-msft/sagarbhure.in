@@ -1,0 +1,98 @@
+{{- $p := hugo.Data.profile -}}
+{{- $r := hugo.Data.research -}}
+{{- $profiles := slice -}}
+{{- range $p.social }}{{ $profiles = $profiles | append (dict "network" .name "url" .url) }}{{ end -}}
+{{- $work := slice -}}
+{{- range $p.experience }}
+  {{- $w := dict "name" .org "position" .role "team" .team "startDate" (string .from) "summary" .note -}}
+  {{- if ne (string .to) "present" }}{{ $w = merge $w (dict "endDate" (string .to)) }}{{ else }}{{ $w = merge $w (dict "current" true) }}{{ end -}}
+  {{- $work = $work | append $w -}}
+{{- end -}}
+{{- $education := slice -}}
+{{- range $r.education }}{{ $education = $education | append (dict "institution" .school "studyType" .degree "years" .years "summary" .note "url" .url) }}{{ end -}}
+{{- $projects := slice -}}
+{{- range (where site.RegularPages "Section" "work").ByWeight -}}
+  {{- $links := slice -}}
+  {{- range .Params.links }}{{ $links = $links | append (dict "label" .label "url" .url) }}{{ end -}}
+  {{- $projects = $projects | append (dict
+    "name" .Title
+    "url" .Permalink
+    "description" (.RawSummary | default .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace)
+    "kind" (.Params.kind | default "")
+    "roles" (cond (isset .Params "role") (slice .Params.role) (slice))
+    "years" (string (.Params.years | default ""))
+    "keywords" (.Params.stack | default (slice))
+    "links" $links
+  ) -}}
+{{- end -}}
+{{- $openSource := slice -}}
+{{- range $r.open_source }}
+  {{- $o := dict "name" .name "role" .role "summary" .note "url" .url -}}
+  {{- with .repo }}{{ $o = merge $o (dict "repository" .) }}{{ end -}}
+  {{- $openSource = $openSource | append $o -}}
+{{- end -}}
+{{- $patents := slice -}}
+{{- range $r.patents }}
+  {{- $pt := dict "id" .id "name" .title "status" .status "year" .year "assignee" .assignee "url" .url -}}
+  {{- with .coinventors }}{{ $pt = merge $pt (dict "coinventors" .) }}{{ end -}}
+  {{- $patents = $patents | append $pt -}}
+{{- end -}}
+{{- $awards := slice -}}
+{{- range $r.awards }}{{ $awards = $awards | append (dict "title" .title "year" .year "summary" .note) }}{{ end -}}
+{{- $talks := slice -}}
+{{- range hugo.Data.talks }}
+  {{- $links := slice -}}
+  {{- range .links }}{{ $links = $links | append (dict "label" .label "url" .url) }}{{ end -}}
+  {{- $talks = $talks | append (dict "year" .year "event" .event "location" (.location | default "") "kind" .kind "title" .title "topics" (.topics | default (slice)) "links" $links) -}}
+{{- end -}}
+{{- $media := slice -}}
+{{- range hugo.Data.media }}
+  {{- $links := slice -}}
+  {{- range .links }}{{ $links = $links | append (dict "label" .label "url" .url) }}{{ end -}}
+  {{- $media = $media | append (dict "year" .year "outlet" .outlet "kind" .kind "title" .title "links" $links) -}}
+{{- end -}}
+{{- $writing := slice -}}
+{{- range (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+  {{- $writing = $writing | append (dict "title" .Title "date" (.Date.Format "2006-01-02") "url" .Permalink "summary" (.RawSummary | default .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace)) -}}
+{{- end -}}
+{{- $interests := slice -}}
+{{- range $r.research_threads }}{{ $interests = $interests | append (dict "name" .title "summary" .note) }}{{ end -}}
+{{- $out := dict
+  "meta" (dict "canonical" ("profile.json" | absURL) "lastModified" (site.Lastmod.UTC.Format "2006-01-02T15:04:05Z") "note" "Generated from the site's data files. JSON Resume-inspired; extra keys are site-specific.")
+  "basics" (dict
+    "name" $p.name
+    "label" $p.role
+    "image" ("images/portrait.jpg" | absURL)
+    "email" $p.email
+    "url" site.Home.Permalink
+    "summary" ($p.summary | plainify | replaceRE `\s+` " " | strings.TrimSpace)
+    "location" (dict "countryCode" "IN" "region" $p.location)
+    "employer" (dict "name" $p.employer "team" $p.employerTeam)
+    "profiles" $profiles
+  )
+  "work" $work
+  "education" $education
+  "projects" $projects
+  "openSource" $openSource
+  "publications" $patents
+  "awards" $awards
+  "talks" $talks
+  "media" $media
+  "writing" $writing
+  "skills" (slice (dict "name" "Focus areas" "keywords" $p.knowsAbout))
+  "interests" $interests
+  "links" (dict
+    "website" site.Home.Permalink
+    "about" ("about/" | absURL)
+    "work" ("work/" | absURL)
+    "research" ("research/" | absURL)
+    "speaking" ("speaking/" | absURL)
+    "writing" ("writing/" | absURL)
+    "contact" ("contact/" | absURL)
+    "llms" ("llms.txt" | absURL)
+    "rss" ("index.xml" | absURL)
+    "writingRss" ("writing/index.xml" | absURL)
+    "sitemap" ("sitemap.xml" | absURL)
+  )
+-}}
+{{- jsonify (dict "indent" "  ") $out -}}

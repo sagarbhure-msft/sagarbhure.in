@@ -1,0 +1,80 @@
+{{- $p := hugo.Data.profile -}}
+{{- $r := hugo.Data.research -}}
+{{- $home := site.Home.Permalink -}}
+# {{ $p.name }}
+
+> {{ $p.summary | plainify | replaceRE `\s+` " " | strings.TrimSpace }} {{ $p.role }} at {{ $p.employer }} ({{ $p.employerTeam }}), based in {{ $p.location }}.
+
+This file follows the llms.txt convention. Everything here is generated from the same data as the website at {{ $home }}; the HTML pages are canonical.
+
+## About
+
+- [About]({{ "about/" | absURL }}): background, focus areas and how I work.
+- Current role: {{ $p.role }}, {{ $p.employer }}, {{ $p.employerTeam }}.
+{{- range $p.experience }}
+- {{ .role }}, {{ .org }}{{ with .team }} ({{ . }}){{ end }}, {{ .from }}–{{ .to }}: {{ .note }}
+{{- end }}
+{{- range $r.education }}
+- Education: {{ .school }}, {{ .degree }}, {{ .years }}.{{ with .note }} {{ . }}{{ end }}{{ with .url }} [Thesis repository]({{ . }}){{ end }}
+{{- end }}
+- Areas: {{ delimit $p.knowsAbout ", " }}.
+
+## Work
+
+- [Work index]({{ "work/" | absURL }}): selected systems, research and open source.
+{{- range (where site.RegularPages "Section" "work").ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Params.kind }} ({{ . }}){{ end }}: {{ .RawSummary | default .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- end }}
+
+## Research
+
+- [Research overview]({{ "research/" | absURL }})
+{{- range $r.patents }}
+- [{{ .id }}: {{ .title }}]({{ .url }}): patent; {{ .status }}; {{ .year }}; assignee {{ .assignee }}{{ with .coinventors }}; co-inventor {{ . }}{{ end }}
+{{- end }}
+{{- range $r.open_source }}
+- [{{ .name }}]({{ .url }}): {{ .role }}. {{ .note }}
+{{- end }}
+{{- range $r.research_threads }}
+- Research thread: {{ .title }}. {{ .note }}
+{{- end }}
+{{- range $r.awards }}
+- Award: {{ .title }}{{ with .year }} ({{ . }}){{ end }}. {{ .note }}
+{{- end }}
+
+## Speaking
+
+- [Speaking]({{ "speaking/" | absURL }}): talks, trainings and Arsenal demos.
+{{- range hugo.Data.talks }}
+- {{ .year }} · {{ .event }}{{ with .location }}, {{ . }}{{ end }} · {{ .kind }}: "{{ .title }}"{{ range .links }} [{{ .label }}]({{ .url }}){{ end }}
+{{- end }}
+{{- range hugo.Data.media }}
+- {{ .year }} · {{ .outlet }} · {{ .kind }}: "{{ .title }}"{{ range .links }} [{{ .label }}]({{ .url }}){{ end }}
+{{- end }}
+
+## Writing
+
+- [Writing]({{ "writing/" | absURL }}) ([RSS]({{ "writing/index.xml" | absURL }}))
+{{- range (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ .RawSummary | default .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- end }}
+
+## Contact
+
+- [Contact]({{ "contact/" | absURL }})
+- Email: {{ $p.email }}
+{{- range $p.social }}
+- [{{ .name }}]({{ .url }})
+{{- end }}
+
+## Machine-readable
+
+- [profile.json]({{ "profile.json" | absURL }}): structured professional profile (JSON Resume-inspired).
+- [RSS]({{ "index.xml" | absURL }}): site feed.
+- [Sitemap]({{ "sitemap.xml" | absURL }})
+{{- with site.GetPage "/advisory" }}
+
+## Optional
+
+- [{{ .Title }}]({{ .Permalink }}){{ with .Params.lede }}: {{ . | plainify }}{{ end }}
+{{- end }}
