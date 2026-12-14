@@ -2,6 +2,7 @@
 title: "Agreement isn't evidence: secure agent swarms like distributed systems"
 date: 2026-11-12
 summary: "Once agents delegate, share memory and hold tool credentials, a swarm is an internal network. Distributed systems already taught us the hard lesson: agreement isn't evidence."
+dek: "Agents that delegate, share memory and hold credentials form an internal network. Secure the swarm like one."
 tags: ["agentic-ai", "ai-security", "distributed-systems"]
 draft: false
 review: true
@@ -33,13 +34,13 @@ The fix is not exotic. Scope memory to a principal. Record provenance on every w
 
 ## Agreement is not independence
 
-This is the lesson I think matters most, and it is the subject of my BSides Mumbai talk, *The Corroboration Trap*.
+This is the lesson I think matters most, and it is the subject of *The Corroboration Trap*, a talk provisionally scheduled at BSides Mumbai 2026.
 
 Multi-agent designs often use agreement as a safety mechanism. Ask several agents the same question and accept the majority answer. Have a reviewer confirm a worker's output. If they concur, proceed. It feels like redundancy, and redundancy feels like safety.
 
-Distributed-systems engineers know that redundancy only helps when failures are independent. Byzantine fault-tolerant protocols tolerate some number of faulty nodes on the assumption that those nodes fail separately and that each vote comes from a distinct participant. Sybil attacks work precisely by breaking that assumption: one adversary shows up as many voters. Correlated failures do the same thing without an adversary, which is why we spread replicas across racks, power domains and regions.
+Distributed-systems engineers know that redundancy only helps when failures are independent enough. Byzantine fault-tolerant protocols are built for hostile participants: with 3f+1 replicas, they tolerate up to f that fail arbitrarily, including by lying. What they can't survive is more than f failing together. The guarantee assumes failures aren't correlated beyond that bound, and that each vote comes from a distinct participant. Sybil attacks break the second assumption: one adversary shows up as many voters. Common-mode failures break the first without any adversary, which is why we spread replicas across racks, power domains and regions.
 
-Agents are about as correlated as participants can be. They often run on the same base model, receive overlapping context, and retrieve from the same sources. If three workers read the same poisoned page, their agreement tells you about the page, not about the world. A reviewer that checks the workers' consistency with each other is checking whether the poison was applied evenly.
+Agents are about as correlated as participants can be. They often run on the same base model, receive overlapping context, and retrieve from the same sources. A shared model or a shared prompt is a common-mode failure: when it is wrong, every replica is wrong at once. If three workers read the same poisoned page, their agreement tells you about the page, not about the world. A reviewer that checks the workers' consistency with each other is checking whether the poison was applied evenly.
 
 I call the result consensus laundering. An unverified claim enters the system once, passes through several agents, and comes out the other side looking corroborated. Each agent adds confidence and none adds evidence. By the time a human sees it, the claim carries the authority of a committee.
 
