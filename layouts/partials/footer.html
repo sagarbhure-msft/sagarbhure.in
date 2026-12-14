@@ -33,6 +33,9 @@
     <div class="colophon">
       <span class="mono">&copy; {{ now.Year }} Sagar Bhure</span>
       <span class="mono">Set in Newsreader, Inter and IBM Plex Mono. Built with Hugo.</span>
+      {{- if site.Params.insights.ikey }}
+      <span class="mono">Anonymous, cookieless visit stats. Honours Global Privacy Control and Do Not Track.</span>
+      {{- end }}
     </div>
   </div>
 </footer>

@@ -26,5 +26,9 @@
 {{ partial "footer.html" . }}
 {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- with site.Params.insights }}{{ if and .ikey hugo.IsProduction }}
+{{- $ins := resources.Get "js/insights.js" | minify | fingerprint }}
+<script src="{{ $ins.RelPermalink }}" integrity="{{ $ins.Data.Integrity }}" data-ikey="{{ .ikey }}" data-endpoint="{{ .endpoint }}" data-hosts="{{ delimit .hosts "," }}" defer></script>
+{{- end }}{{ end }}
 </body>
 </html>

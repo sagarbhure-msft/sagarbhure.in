@@ -44,6 +44,13 @@ summaryLength = 40
   email = "sagar.bhure@owasp.org"
   ogImage = "/og.png"
 
+# Cookieless page analytics (Azure Application Insights). The instrumentation key is
+# public by design: browsers send it with every telemetry item. Loaded in production builds only.
+[params.insights]
+  ikey = "55365fcf-92a6-4d99-beeb-c7bc371bcfb9"
+  endpoint = "https://centralindia-0.in.applicationinsights.azure.com/"
+  hosts = ["sagarbhure.in", "www.sagarbhure.in"]
+
 [menus]
   [[menus.main]]
     name = "Work"
