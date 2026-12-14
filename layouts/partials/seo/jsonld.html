@@ -5,7 +5,8 @@
 {{- $websiteId := printf "%s#website" $home -}}
 {{- $person := dict "@id" $personId -}}
 {{- $sameAs := slice -}}
-{{- range $p.social }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
+{{- /* sameAs: only profiles that are his own accounts (not project or third-party pages). */ -}}
+{{- range $p.social }}{{ if or .same_as (findRE `^https://(github\.com/[\w-]+/?$|(www\.)?linkedin\.com/in/|www\.microsoft\.com/[a-z-]+/research/people/|(x|twitter)\.com/[\w]+/?$)` .url) }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end -}}
 {{- $edu := slice -}}
 {{- range $r.education }}{{ $edu = $edu | append (dict "@type" "CollegeOrUniversity" "name" .school) }}{{ end -}}
 {{- $awards := slice -}}
@@ -121,10 +122,11 @@
     {{- $cw := dict
       "@type" "CreativeWork"
       "name" .title
-      "about" (printf "%s %v" .event .year)
-      "description" (printf "%s at %s%s, %v." (humanize .kind) .event $where .year)
+      "about" .event
+      "description" (printf "%s at %s%s." (humanize .kind) .event $where)
       "author" $person
     -}}
+    {{- with .year }}{{ $cw = merge $cw (dict "about" (printf "%s %v" $cw.about .) "description" (replaceRE `\.$` (printf ", %v." .) $cw.description) "datePublished" (printf "%v" .)) }}{{ end -}}
     {{- with .links }}{{ with index . 0 }}{{ $cw = merge $cw (dict "url" .url) }}{{ end }}{{ end -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" $n "item" $cw) -}}
   {{- end -}}
@@ -133,10 +135,12 @@
     {{- $cw := dict
       "@type" "CreativeWork"
       "name" .title
-      "about" .outlet
-      "description" (printf "%s, %s, %v." (humanize .kind) .outlet .year)
-      "author" $person
+      "publisher" (dict "@type" "Organization" "name" .outlet)
+      "description" (printf "%s, %s." (humanize .kind) .outlet)
     -}}
+    {{- /* His own talks and demos: he is the author. Third-party interviews and podcasts: he is the subject. */ -}}
+    {{- $cw = merge $cw (cond (in (slice "talk" "demo" "workshop" "training" "keynote") .kind) (dict "author" $person) (dict "about" $person)) -}}
+    {{- with .year }}{{ $cw = merge $cw (dict "description" (replaceRE `\.$` (printf ", %v." .) $cw.description) "datePublished" (printf "%v" .)) }}{{ end -}}
     {{- with .links }}{{ with index . 0 }}{{ $cw = merge $cw (dict "url" .url) }}{{ end }}{{ end -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" $n "item" $cw) -}}
   {{- end -}}
@@ -146,6 +150,6 @@
   {{- range $i, $pt := $r.patents -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" (dict "@type" "CreativeWork" "name" $pt.title "identifier" $pt.id "url" $pt.url "creativeWorkStatus" $pt.status "creator" $person "description" (printf "Patent %s (%s, %v), assignee %s." $pt.id $pt.status $pt.year $pt.assignee))) -}}
   {{- end -}}
-  {{- $graph = $graph | append (dict "@type" "ItemList" "@id" (printf "%s#patents" .Permalink) "name" "Patents" "numberOfItems" (len $items) "itemListElement" $items) -}}
+  {{- $graph = $graph | append (dict "@type" "ItemList" "@id" (printf "%s#patents" .Permalink) "name" "Patents" "description" (printf "%v US patent applications filed: %d granted, %d published applications listed. %s" ($r.patent_summary.filed | default (len $r.patents)) (len (where $r.patents "status" "Granted")) (len (where $r.patents "status" "!=" "Granted")) ($r.patent_summary.note | default "")) "numberOfItems" (len $items) "itemListElement" $items) -}}
 {{- end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
