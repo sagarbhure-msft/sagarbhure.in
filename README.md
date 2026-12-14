@@ -1,6 +1,6 @@
 # sagarbhure.in
 
-Source for [sagarbhure.in](https://sagarbhure.in/), the personal site of Sagar Bhure: engineer and security researcher working on intelligent systems, AI and agent security, eBPF, retrieval, and the infrastructure underneath autonomous software.
+Source for [sagarbhure.in](https://sagarbhure.in/), the personal site of Sagar Bhure: engineer and security researcher building intelligent retrieval for next-generation agentic harnesses and researching agentic security, AI security and eBPF-based network defense.
 
 The site is a static research notebook: selected work, research and patents, talks, writing, and an advisory page. It is also built to be read by machines: every page has structured data, and the site publishes `/llms.txt` and `/profile.json` for crawlers and AI agents.
 
