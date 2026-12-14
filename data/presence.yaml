@@ -1,0 +1,106 @@
+# Public presence elsewhere: profiles, project pages, code and third-party mentions.
+# Verified public URLs only. Never link sagarbhure.com (domain no longer controlled by the owner).
+# kind: profile | project | code | package | mention
+# Talks live in talks.yaml and interviews/podcasts in media.yaml; they are not repeated here.
+
+- kind: profile
+  title: Microsoft Research profile
+  url: "https://www.microsoft.com/en-us/research/people/sagarbhure/"
+  venue: Microsoft Research
+- kind: profile
+  title: LinkedIn
+  url: "https://www.linkedin.com/in/sagarbhure/"
+  venue: LinkedIn
+- kind: profile
+  title: GitHub
+  url: "https://github.com/sagarbhure"
+  venue: GitHub
+- kind: profile
+  title: Black Hat India speaker listing
+  url: "https://www.blackhat-india.com/briefing-speakers"
+  venue: Black Hat India
+  date: "2026"
+- kind: profile
+  title: Hacking Archives of India
+  url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"
+  venue: Hackers of India
+  note: "Third-party archive of talks and tool demos."
+- kind: profile
+  title: Streamly expert page
+  url: "https://streamly.video/expert/sagar-bhure"
+  venue: Streamly
+
+- kind: project
+  title: OWASP Machine Learning Security Top 10
+  url: "https://owasp.org/projects/machine-learning-security-top-ten/"
+  venue: OWASP
+  note: "Initial author and co-lead."
+- kind: project
+  title: OWASP eBPFShield
+  url: "https://owasp.org/projects/ebpfshield/"
+  venue: OWASP
+  note: "Project lead."
+- kind: project
+  title: OWASP Machine Learning Security Verification Standard
+  url: "https://owasp.org/projects/machine-learning-security-verification-standard"
+  venue: OWASP
+  note: "Listed as a project leader."
+
+- kind: code
+  title: eBPFShield
+  url: "https://github.com/sagarbhure/eBPFShield"
+  venue: GitHub
+- kind: code
+  title: pyoqs_sdk
+  url: "https://github.com/sagarbhure/pyoqs_sdk"
+  venue: GitHub
+- kind: code
+  title: Deepfake-Detector-Resilience
+  url: "https://github.com/sagarbhure/Deepfake-Detector-Resilience"
+  venue: GitHub
+- kind: code
+  title: MlDefender
+  url: "https://github.com/sagarbhure/MlDefender"
+  venue: GitHub
+- kind: code
+  title: bladerun
+  url: "https://github.com/sagarbhure/bladerun"
+  venue: GitHub
+- kind: code
+  title: NorthSec-2024
+  url: "https://github.com/sagarbhure/NorthSec-2024"
+  venue: GitHub
+  note: "Workshop materials."
+- kind: code
+  title: HITCON-CMT-2024
+  url: "https://github.com/sagarbhure/HITCON-CMT-2024"
+  venue: GitHub
+  note: "Workshop materials."
+- kind: code
+  title: HIP-eBPF
+  url: "https://github.com/sagarbhure/HIP-eBPF"
+  venue: GitHub
+- kind: code
+  title: F5-Technovate-CTF-2024
+  url: "https://github.com/sagarbhure/F5-Technovate-CTF-2024"
+  venue: GitHub
+- kind: package
+  title: pyoqs-sdk
+  url: "https://pypi.org/project/pyoqs-sdk/"
+  venue: PyPI
+
+- kind: mention
+  title: "Hack in Paris thanks its speakers and workshop presenters"
+  url: "https://www.linkedin.com/posts/hack-in-paris_cybersecurity-speakers-workshoppers-activity-7113586428134993920-XMMG"
+  venue: Hack in Paris
+  date: "2023"
+- kind: mention
+  title: "MSRC announces BlueHat India 2025 talks"
+  url: "https://www.linkedin.com/posts/microsoft-security-response-center_bluehatindia-activity-7327197320423313409-e6pj"
+  venue: Microsoft Security Response Center
+  date: "2025"
+- kind: mention
+  title: "Black Hat India announces the 2026 briefing"
+  url: "https://www.linkedin.com/posts/blackhat-india_blackhatindia-bhindia-infosec-activity-7495034187943706624-ZaPc"
+  venue: Black Hat India
+  date: "2026"
