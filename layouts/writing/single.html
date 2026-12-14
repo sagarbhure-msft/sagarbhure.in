@@ -16,8 +16,16 @@
         {{- with .Params.tags }}<dt>Tags</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
       </dl>
     </aside>
-    <div class="prose">
-      {{ .Content }}
+    <div>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{- $p := hugo.Data.profile }}
+      <footer class="author-card">
+        <p class="label">Written by</p>
+        <p><a href="/about/">{{ $p.name | default "Sagar Bhure" }}</a>, {{ $p.role }} at {{ $p.employer }}. Co-lead of the OWASP Machine Learning Security Top 10; researches agentic and AI security.</p>
+        <p class="author-links"><a class="more" href="/about/">About me</a><a class="more" href="/contact/#route-research">Discuss this essay</a></p>
+      </footer>
     </div>
   </div>
 </article>

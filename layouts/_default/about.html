@@ -15,12 +15,13 @@
     </div>
     <figure class="frame about-portrait">
       <div class="ph">
-        <img src="/images/portrait-960.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 1240px) 380px, (min-width: 881px) 30vw, 380px" width="960" height="1200" alt="Portrait of Sagar Bhure" fetchpriority="high" decoding="async">
+        <img src="/images/portrait-960.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 1240px) 380px, (min-width: 881px) 30vw, 380px" width="960" height="1200" alt="Portrait of Sagar Bhure" fetchpriority="high" decoding="async"><span class="vig" aria-hidden="true"></span>
       </div>
-      <figcaption><span><b>Fig. 0</b> — Sagar Bhure</span><span>{{ $p.employerTeam }}</span></figcaption>
+      <figcaption><span><b>Fig. 0</b> — Sagar Bhure</span><span>{{ $p.employer }}</span></figcaption>
     </figure>
   </div>
 </header>
+{{ partial "banner.html" (dict "img" "/images/stage-bh-asia-2023" "widths" (slice 720 1033) "w" 1033 "h" 805 "alt" "Sagar Bhure presenting at Black Hat Asia 2023" "fig" "Fig. 1 — On stage" "title" "Black Hat *Asia*" "caption" "Singapore · 2023" "class" "banner--short banner--contained") }}
 
 {{- $quote := .Params.pullquote }}
 {{- with $quote }}
@@ -59,9 +60,15 @@
 
 <section class="section" aria-labelledby="s-edu">
   <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" "03" "title" "Education" "id" "s-edu") }}
+    {{ partial "sec-head.html" (dict "num" "03" "title" "Education & recognition" "id" "s-edu") }}
     <div>
       {{ partial "education.html" $r.education }}
+      {{- with $r.awards }}
+      <h3 class="label about-awards-h">Recognition</h3>
+      <ul class="about-awards">
+        {{- range . }}<li{{ if not .year }} class="no-y"{{ end }}>{{ with .year }}<span class="y">{{ . }}</span>{{ end }}<span><b>{{ .title }}</b>{{ with .note }} <span class="v">{{ . }}</span>{{ end }}</span></li>{{ end }}
+      </ul>
+      {{- end }}
       <p class="cross"><span class="label">Elsewhere</span>
         {{- range $i, $s := $p.social }}{{ if $i }} · {{ end }}<a href="{{ $s.url }}" rel="me noopener">{{ $s.name }}</a>{{ end }}
       </p>

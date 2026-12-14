@@ -20,6 +20,7 @@
     {{ .Content }}
   </article>
 </div>
+{{ partial "end-cta.html" (dict "line" "Working on something *similar*?" "note" "I'm open to research collaborations on agent security, adversarial ML and eBPF-based defense." "subject" (printf "Research collaboration: %s" .Title) "label" "Email about research") }}
 {{- $next := .NextInSection }}{{ $prev := .PrevInSection }}
 {{- if or $next $prev }}
 <nav class="wrap pager" aria-label="More work">
