@@ -1,0 +1,8 @@
+{{- /* Grid of YouTube video cards (thumbnails link out; no embeds). Context: slice from partial "videos.html". */ -}}
+{{- with . }}
+<ul class="vgrid">
+  {{- range . }}
+  <li class="vcard" data-reveal>{{ partial "video-card.html" . }}</li>
+  {{- end }}
+</ul>
+{{- end }}

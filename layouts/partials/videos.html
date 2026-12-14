@@ -1,0 +1,22 @@
+{{- /* Returns every YouTube video from talks.yaml and media.yaml, deduped by id (tracking params dropped).
+  Context: slice of ids to put first, in that order (may be empty). */ -}}
+{{- $re := `(?:[?&]v=|youtu\.be/|/embed/|/shorts/)([A-Za-z0-9_-]{11})` }}
+{{- $all := dict }}{{ $order := slice }}
+{{- range hugo.Data.talks }}{{ $t := . }}
+  {{- range $l := .links }}{{ with findRESubmatch $re $l.url 1 }}{{ $id := index (index . 0) 1 }}
+    {{- if not (isset $all $id) }}{{ $order = $order | append $id }}
+      {{- $all = merge $all (dict $id (dict "id" $id "title" $t.title "source" $t.event "year" $t.year "kind" (partial "kind-label.html" $t.kind) "featured" ($l.featured | default false))) }}
+    {{- end }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- range hugo.Data.media }}{{ $m := . }}
+  {{- range $l := .links }}{{ with findRESubmatch $re $l.url 1 }}{{ $id := index (index . 0) 1 }}
+    {{- if not (isset $all $id) }}{{ $order = $order | append $id }}
+      {{- $all = merge $all (dict $id (dict "id" $id "title" $m.title "source" $m.outlet "year" ($m.year | default "") "kind" (partial "kind-label.html" $m.kind) "featured" ($l.featured | default false))) }}
+    {{- end }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- $out := slice }}
+{{- range . }}{{ with index $all . }}{{ $out = $out | append . }}{{ end }}{{ end }}
+{{- range $order }}{{ if not (in $ .) }}{{ $out = $out | append (index $all .) }}{{ end }}{{ end }}
+{{- return $out }}

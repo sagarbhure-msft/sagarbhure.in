@@ -1,0 +1,10 @@
+{{- /* One video link. Context: video dict from partial "videos.html". */ -}}
+<a class="vlink" href="https://www.youtube.com/watch?v={{ .id }}" rel="noopener">
+  <span class="thumb">
+    <img src="https://i.ytimg.com/vi/{{ .id }}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+  </span>
+  <span class="vmeta label"><b>{{ .kind }}</b> <span>{{ .source }}{{ with .year }} · {{ . }}{{ end }}</span></span>
+  <span class="vtitle">{{ .title }}</span>
+  <span class="sr-only"> (YouTube)</span>
+</a>
