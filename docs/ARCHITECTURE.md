@@ -87,7 +87,7 @@ Applied to every response through `globalHeaders`:
 
 | Header | Value | Notes |
 | --- | --- | --- |
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests` | Everything is self-hosted, so every fetch directive is `'self'` or `'none'`. No video embeds (`frame-src 'none'`); talks link out instead. |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://centralindia-0.in.applicationinsights.azure.com; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests` | Everything is self-hosted except YouTube thumbnails (`img-src`) and the analytics ingestion endpoint (`connect-src`, see section 11). No video embeds (`frame-src 'none'`); talks link out instead. |
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | Static Web Apps already serves HTTPS and redirects HTTP. HSTS adds browser-side enforcement. `preload` is deliberately not set; add it only once every subdomain of `sagarbhure.in` is HTTPS-only, then submit to hstspreload.org. |
 | `X-Content-Type-Options` | `nosniff` | |
 | `X-Frame-Options` | `DENY` | Legacy twin of `frame-ancestors 'none'`. |
@@ -187,6 +187,8 @@ Sources (checked December 2026): [Static Web Apps quotas](https://learn.microsof
 
 Expected total today: **$0 per month** plus the yearly domain renewal. The site is a few MB, and pages are tens of KB, so 100 GB per month is far beyond expected traffic.
 
+Visitor analytics (section 11) add **$0**: a page view is under 2 KB, and the Log Analytics workspace has a 0.1 GB daily cap, well inside the free 5 GB per month.
+
 ## 9. Scaling path
 
 Change only when a concrete need appears.
@@ -205,3 +207,11 @@ Change only when a concrete need appears.
 - **Deployment token rotation:** reset the token in the portal (Static Web App, Overview, Manage deployment token), then update the `AZURE_STATIC_WEB_APPS_API_TOKEN` repository secret.
 - **Checking headers:** `curl -sI https://sagarbhure.in/ | grep -iE 'content-security|strict-transport|cache-control'`.
 - **CSP violations:** open DevTools on any page; violations are logged to the console. There is no reporting endpoint, by design (no third-party services).
+
+## 11. Visitor analytics
+
+- **What:** `assets/js/insights.js` (about 1.7 KB gzipped, deferred, runs after `load`) posts telemetry directly to Azure Application Insights `appi-sagarbhure-site` (Central India), backed by Log Analytics workspace `law-sagarbhure-site`. There is no SDK and no third-party script. Only `connect-src` in the CSP was widened, to the regional ingestion host.
+- **Collected:** page views (page, title, load time), referrer host, UTM tags, device class, viewport, language, time zone, engaged seconds and scroll depth per page, outbound and email clicks. Azure derives city, region, country, browser and OS at ingestion. The client IP is masked and not stored.
+- **Privacy:** no cookies and no persistent identifier. A random per-tab visit ID lives in `sessionStorage` and disappears when the tab closes. Nothing is sent when Global Privacy Control or Do Not Track is on, for automated browsers, or off the production hosts. The script is included only in production builds (`hugo.IsProduction`) when `params.insights.ikey` is set. The instrumentation key is public by design.
+- **Dashboard:** Azure portal → Monitor → Workbooks → "sagarbhure.in visitors" (resource group `rg-sagarbhure-site`). Retention is 90 days.
+- **Turn off:** delete `[params.insights]` from `hugo.toml`.
