@@ -18,13 +18,31 @@
   </div>
 </section>
 
+{{- $email := hugo.Data.profile.email | default site.Params.email }}
+<section class="section tint collab" aria-labelledby="collaborate">
+  <div class="wrap inline-cta inline-cta--wide">
+    <div>
+      <p class="label" id="collaborate"><b>Collaborate</b></p>
+      <p class="inline-cta-line">Working on one of these questions? I'm open to joint investigations, papers and open-source work.</p>
+    </div>
+    <a class="btn primary btn-accent" href="{{ printf "mailto:%s?subject=%s" $email "Research%20collaboration" | safeURL }}">Email about research <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
 {{- $granted := where $r.patents "status" "Granted" }}
 {{- $apps := where $r.patents "status" "!=" "Granted" }}
 {{- $cont := 0 }}{{ range $apps }}{{ if findRE "(?i)continuation" .status }}{{ $cont = add $cont 1 }}{{ end }}{{ end }}
 <section class="section" aria-labelledby="patents">
   <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" "02" "title" "Patents" "id" "patents" "note" (printf "%d granted. %d published %s%s." (len $granted) (len $apps) (cond (eq (len $apps) 1) "application" "applications") (cond (gt $cont 0) (printf ", %d a continuation" $cont) ""))) }}
+    {{ partial "sec-head.html" (dict "num" "02" "title" "US patents" "id" "patents" "note" (printf "%d granted. %d published %s%s.%s" (len $granted) (len $apps) (cond (eq (len $apps) 1) "application" "applications") (cond (gt $cont 0) (printf ", %d a continuation" $cont) "") (cond (gt ($r.patent_summary.unpublished | default 0) 0) (printf " %d more filed, not yet published." (int $r.patent_summary.unpublished)) ""))) }}
     <div>
+      {{- with $r.patent_summary }}{{ $ps := . }}
+      <dl class="stat-row patent-stats">
+        <div><dt>Filed{{ with $ps.public }} · {{ . }} of {{ $ps.filed }} public{{ end }}</dt><dd>{{ .filed }}</dd></div>
+        <div><dt>Granted</dt><dd>{{ len $granted }}</dd></div>
+        <div><dt>Published</dt><dd>{{ len $apps }}</dd></div>
+      </dl>
+      {{- end }}
       {{ partial "patents.html" $r.patents }}
     </div>
   </div>
@@ -50,16 +68,26 @@
   </div>
 </section>
 
+{{- $hasPresence := gt (len (where (hugo.Data.presence | default slice) "kind" "in" (slice "project" "code" "package"))) 0 }}
+{{- if $hasPresence }}
+<section class="section tint" aria-labelledby="elsewhere">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" "04" "title" "Elsewhere" "id" "elsewhere" "note" "Project pages, source code and packages, at their canonical homes.") }}
+    {{ partial "presence.html" (slice (dict "title" "OWASP projects" "kinds" (slice "project")) (dict "title" "Code & packages" "kinds" (slice "code" "package"))) }}
+  </div>
+</section>
+{{- end }}
+
 <section class="section" aria-labelledby="awards">
   <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" "04" "title" "Recognition" "id" "awards") }}
+    {{ partial "sec-head.html" (dict "num" (cond $hasPresence "05" "04") "title" "Recognition" "id" "awards") }}
     <div>
       <table class="ledger">
         <caption class="sr-only">Awards</caption>
         <thead><tr><th scope="col">Year</th><th scope="col">Award</th></tr></thead>
         <tbody>
         {{- range $r.awards }}
-          <tr><td class="y">{{ with .year }}{{ . }}{{ else }}<span aria-label="Year not listed">—</span>{{ end }}</td><td><div class="t">{{ .title }}</div>{{ with .note }}<div class="v">{{ . }}</div>{{ end }}</td></tr>
+          <tr>{{ with .year }}<td class="y">{{ . }}</td><td>{{ else }}<td colspan="2">{{ end }}<div class="t">{{ .title }}</div>{{ with .note }}<div class="v">{{ . }}</div>{{ end }}</td></tr>
         {{- end }}
         </tbody>
       </table>
