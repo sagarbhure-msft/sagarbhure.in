@@ -67,7 +67,7 @@
     "url" site.Home.Permalink
     "summary" ($p.summary | plainify | replaceRE `\s+` " " | strings.TrimSpace)
     "location" (dict "countryCode" "IN" "region" $p.location)
-    "employer" (dict "name" $p.employer "team" $p.employerTeam)
+    "employer" (dict "name" $p.employer "focus" $p.focus)
     "profiles" $profiles
   )
   "work" $work
@@ -75,6 +75,8 @@
   "projects" $projects
   "openSource" $openSource
   "publications" $patents
+  "patentApplicationsFiled" ($r.patent_summary.filed | default (len $r.patents))
+  "patentNote" ($r.patent_summary.note | default "")
   "awards" $awards
   "talks" $talks
   "media" $media
