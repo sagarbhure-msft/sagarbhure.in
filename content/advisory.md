@@ -25,4 +25,6 @@ Engineering and security teams building systems with machine learning or autonom
 2. **Written proposal.** A brief document with scope, deliverables, timeline and terms, so both sides know exactly what is and isn't included.
 3. **Fixed-scope engagement.** Work against that scope, ending in the agreed deliverables.
 
+Advisory work is in a personal capacity, not on behalf of Microsoft or OWASP.
+
 If that sounds workable, [get in touch](/contact/) with a few lines about what you're building.

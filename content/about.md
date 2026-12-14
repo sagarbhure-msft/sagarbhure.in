@@ -3,7 +3,7 @@ title: "About"
 layout: about
 lede: "I started in aerospace, writing programs that read messy physical signals. Every role since has asked a version of the same question: what does this system do when its inputs stop being friendly?"
 pullquote: "I'd rather ship a smaller check that runs everywhere than a perfect one that runs nowhere."
-description: "Sagar Bhure's professional journey from IIT Kanpur aerospace engineering through PTC, Qualcomm and F5 to Windows Search at Microsoft, plus his engineering principles and research interests."
+description: "Sagar Bhure's professional journey from IIT Kanpur aerospace engineering through PTC, Qualcomm and F5 to Microsoft, where he works on intelligent retrieval for agentic harnesses, plus his engineering principles and research interests."
 ---
 
 I studied aerospace engineering at **IIT Kanpur**, finishing a dual degree (B.Tech and M.Tech) in 2017. My thesis used digital image processing to analyze dispersion in composites and the architecture of porous scaffolds. It was my first serious encounter with a pattern I keep returning to: turning noisy measurements into something a program can reason about. The [thesis code is public](https://github.com/sagarbhure/MasterThesis).
@@ -12,7 +12,7 @@ At **PTC** (2017 to 2019) I worked on graphics in Creo: graphics performance, th
 
 At **Qualcomm** (2019 to 2020) I moved down the stack into the Android display pipeline, HIDL inter-process communication, and application security testing. This is where I started reading systems as a set of boundaries between processes, privileges and vendors, and where security stopped being someone else's job.
 
-At **F5** (2020 to 2025) I worked on web application and API protection: network, DNS and application security, and machine-learning-based detection. That period produced a granted US patent on [detecting malicious DNS requests with machine learning](/work/dns-ml-patent/), a related continuation application and a second published application on filtering in oblivious deployments. In parallel I started the open-source work I'm most associated with: [OWASP eBPFShield](/work/ebpfshield/) and, with Shain Singh, the initial version of the [OWASP Machine Learning Security Top 10](/work/owasp-ml-security-top-10/).
+At **F5** (2020 to 2025) I worked on web application and API protection: network, DNS and application security, and machine-learning-based detection. That period produced a granted US patent on [detecting malicious DNS requests with machine learning](/work/dns-ml-patent/), a related continuation application and a second published application on filtering in oblivious deployments. In all I have filed six US patent applications: one granted, two published and three not yet published. In parallel I started the open-source work I'm most associated with: [OWASP eBPFShield](/work/ebpfshield/) and, with Shain Singh, the initial version of the [OWASP Machine Learning Security Top 10](/work/owasp-ml-security-top-10/).
 
 Since 2025 I've been a Senior Software Engineer at **Microsoft** on [Windows Search](/work/windows-search/), designing and shipping intelligent retrieval and search capabilities: adaptive indexing, on-device AI, semantic search and AI-assisted developer experiences. My focus there is architecture, performance and delivering intelligent systems at Windows scale. I received the Microsoft Pinnacle FY26 Innovation Award for Chronos.
 

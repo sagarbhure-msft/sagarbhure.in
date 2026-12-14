@@ -8,15 +8,15 @@ routes:
   - label: "Speaking invitation"
     text: "Conference talks, briefings, workshops, trainings, podcasts and interviews. Please include the event, date, format and audience."
     subject: "Speaking invitation"
-    mailto: "mailto:sagarbhureaerospace@gmail.com?subject=Speaking%20invitation"
+    mailto: "mailto:sagar.bhure@owasp.org?subject=Speaking%20invitation"
   - label: "Research collaboration"
     text: "AI and agent security, adversarial machine learning, eBPF, OWASP ML Security Top 10 or eBPFShield. Open, publishable work is the best fit."
     subject: "Research collaboration"
-    mailto: "mailto:sagarbhureaerospace@gmail.com?subject=Research%20collaboration"
+    mailto: "mailto:sagar.bhure@owasp.org?subject=Research%20collaboration"
   - label: "Advisory inquiry"
     text: "Fixed-scope engagements, subject to employer policy and conflict review. See the advisory page first."
     subject: "Advisory inquiry"
-    mailto: "mailto:sagarbhureaerospace@gmail.com?subject=Advisory%20inquiry"
+    mailto: "mailto:sagar.bhure@owasp.org?subject=Advisory%20inquiry"
 ---
 
 Bug reports and feature requests for open-source projects are best filed as issues on the project's GitHub repository.
