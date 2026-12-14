@@ -8,7 +8,7 @@
 {{- end -}}
 {{- $desc := "" -}}
 {{- if $isHome -}}
-  {{- $desc = site.Params.description -}}
+  {{- $desc = .Description | default site.Params.description -}}
 {{- else -}}
   {{- with .Description -}}{{- $desc = . -}}{{- end -}}
   {{- if not $desc -}}{{- with .RawSummary -}}{{- $desc = . -}}{{- end -}}{{- end -}}
@@ -21,7 +21,7 @@
 {{- if eq .RelPermalink "/about/" -}}{{- $ogType = "profile" -}}
 {{- else if and .IsPage (eq .Section "writing") -}}{{- $ogType = "article" -}}{{- end -}}
 {{- $ogImage := site.Params.ogImage | default "/og.png" | absURL -}}
-{{- $ogAlt := printf "%s — Engineer, security researcher, intelligent systems" site.Title -}}
+{{- $ogAlt := printf "%s — Intelligent retrieval and agentic security" site.Title -}}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author | default site.Title }}">
@@ -33,8 +33,7 @@
 {{- else }}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {{- end }}
-<meta name="theme-color" content="#F4F0E7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11100D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -62,8 +61,6 @@
 {{- end }}
 {{- end }}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@infosecbhure">
-<meta name="twitter:creator" content="@infosecbhure">
 <meta name="twitter:title" content="{{ if $isHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
@@ -76,9 +73,9 @@
 {{- end }}{{ end }}
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/json" href="/profile.json" title="Machine-readable profile">
-{{- range $profile.social }}
+{{- range $profile.social }}{{ if or .same_as (findRE `^https://(github\.com/[\w-]+/?$|(www\.)?linkedin\.com/in/|www\.microsoft\.com/[a-z-]+/research/people/|(x|twitter)\.com/[\w]+/?$)` .url) }}
 <link rel="me" href="{{ .url }}">
-{{- end }}
+{{- end }}{{ end }}
 {{- with $profile.email }}
 <link rel="me" href="mailto:{{ . }}">
 {{- end }}
