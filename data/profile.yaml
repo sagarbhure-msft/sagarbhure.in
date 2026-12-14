@@ -2,13 +2,13 @@
 name: Sagar Bhure
 role: Senior Software Engineer
 employer: Microsoft
-employerTeam: Windows Search
+focus: Intelligent retrieval for agentic harnesses
 location: India
-email: sagarbhureaerospace@gmail.com
+email: sagar.bhure@owasp.org
 summary: >-
-  Engineer and security researcher working on intelligent systems: search and
-  retrieval at Windows scale, AI and agent security, eBPF-based network defense,
-  and the infrastructure autonomous software will run on.
+  Engineer and security researcher building the intelligent retrieval layer
+  behind next-generation agentic harnesses, and researching agentic security,
+  AI security and eBPF-based network defense.
 knowsAbout:
   - Agentic AI security
   - Adversarial machine learning
@@ -21,9 +21,9 @@ knowsAbout:
 social:
   - {name: GitHub, url: "https://github.com/sagarbhure"}
   - {name: LinkedIn, url: "https://www.linkedin.com/in/sagarbhure/"}
-  - {name: X, url: "https://x.com/infosecbhure"}
   - {name: Microsoft Research, url: "https://www.microsoft.com/en-us/research/people/sagarbhure/"}
   - {name: OWASP, url: "https://owasp.org/projects/machine-learning-security-top-ten/"}
+  - {name: Hacking Archives of India, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
 experience:
   - {org: Microsoft, role: Senior Software Engineer, team: "Windows Search", from: "2025", to: "present", note: "Intelligent retrieval and search: adaptive indexing, on-device AI, semantic search and AI-assisted developer experiences."}
   - {org: F5, role: Senior Software Engineer, team: "Web application and API protection", from: "2020", to: "2025", note: "Network, DNS and application security; ML-based detection. Inventor on the DNS-security patent family."}
