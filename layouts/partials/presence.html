@@ -1,0 +1,22 @@
+{{- /* Compact public-record lists from data/presence.yaml (no logos).
+  Context: slice of dict "title" (group heading) "kinds" (slice of presence kinds). */ -}}
+{{- $all := hugo.Data.presence | default slice }}
+<div class="presence">
+  {{- range $g := . }}
+  {{- $items := where $all "kind" "in" $g.kinds }}
+  {{- if $items }}
+  <div class="pgroup" data-reveal>
+    <h3 class="label">{{ $g.title }}</h3>
+    <ul class="plist">
+      {{- range $items }}
+      <li>
+        <a href="{{ .url }}" rel="noopener"><span class="pt">{{ .title }}</span><span class="sr-only"> (external)</span><span class="arr" aria-hidden="true">↗</span></a>
+        <span class="pv">{{ .venue }}{{ with .date }} · {{ . }}{{ end }}</span>
+        {{- with .note }}<span class="pn">{{ . }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  {{- end }}
+</div>
