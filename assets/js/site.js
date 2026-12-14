@@ -6,10 +6,11 @@
   var themeBtn = document.querySelector("[data-theme-toggle]");
   function currentTheme() {
     var t = doc.getAttribute("data-theme");
-    if (t) return t;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return t === "light" ? "light" : "dark";
   }
   function syncThemeLabel() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", currentTheme() === "light" ? "#F4F0E7" : "#0A0A0B");
     if (!themeBtn) return;
     var next = currentTheme() === "dark" ? "light" : "dark";
     themeBtn.setAttribute("aria-label", "Switch to " + next + " theme");
@@ -20,7 +21,7 @@
     themeBtn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
       doc.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      try { localStorage.setItem("sb-theme", next); } catch (e) {}
       syncThemeLabel();
     });
   }
