@@ -12,7 +12,7 @@ featured: true
 links:
   - {label: "OWASP project page", url: "https://owasp.org/projects/machine-learning-security-top-ten/"}
   - {label: "Project repository", url: "https://github.com/OWASP/www-project-machine-learning-security-top-10"}
-  - {label: "OWASP MLSVS", url: "https://owasp.org/www-project-machine-learning-security-verification-standard/"}
+  - {label: "OWASP MLSVS", url: "https://owasp.org/projects/machine-learning-security-verification-standard"}
 ---
 
 ## Problem
@@ -44,7 +44,7 @@ The project is an OWASP Lab project. Its own page notes that the current version
 
 ## My role
 
-Shain Singh and I contributed the initial version of the list. I co-lead the project with Shain Singh and Ben Kereopa-Yorke, which means reviewing community contributions, shaping category definitions, and keeping the list consistent as the field moves. I also contribute to the related [OWASP Machine Learning Security Verification Standard (MLSVS)](https://owasp.org/www-project-machine-learning-security-verification-standard/), which turns the same concerns into testable requirements.
+Shain Singh and I contributed the initial version of the list. I co-lead the project with Shain Singh and Ben Kereopa-Yorke, which means reviewing community contributions, shaping category definitions, and keeping the list consistent as the field moves. I'm also a project leader of the related [OWASP Machine Learning Security Verification Standard (MLSVS)](https://owasp.org/projects/machine-learning-security-verification-standard), which turns the same concerns into testable requirements.
 
 ## Outcomes
 
