@@ -38,10 +38,10 @@ summaryLength = 40
   priority = 0.5
 
 [params]
-  description = "Sagar Bhure is an engineer and security researcher working on intelligent systems: search and retrieval at Windows scale, AI and agent security, eBPF, and the infrastructure autonomous software will run on."
-  tagline = "Engineer and security researcher. Intelligent systems, AI security and the infrastructure underneath."
+  description = "Sagar Bhure is a Senior Software Engineer at Microsoft building intelligent retrieval for next-generation agentic harnesses, and a security researcher focused on agentic security, AI security and eBPF-based network defense."
+  tagline = "Engineer and security researcher. Intelligent retrieval for agentic harnesses, and agentic security."
   author = "Sagar Bhure"
-  email = "sagarbhureaerospace@gmail.com"
+  email = "sagar.bhure@owasp.org"
   ogImage = "/og.png"
 
 [menus]
