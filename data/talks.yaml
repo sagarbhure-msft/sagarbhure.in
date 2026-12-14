@@ -1,5 +1,6 @@
 # Verified talks and appearances. Source of truth for /speaking, home page, JSON-LD and llms.txt.
-# Only add entries confirmed by a public URL. kind: briefing | talk | arsenal | workshop | training | interview | podcast | video
+# Only add entries confirmed by a public URL. Link-level featured: true marks a recording for the home page.
+# kind: briefing | talk | arsenal | workshop | training | interview | podcast | video
 - year: 2026
   event: Black Hat India
   location: Bengaluru, India
@@ -11,10 +12,12 @@
     - {label: Schedule, url: "https://www.blackhat-india.com/briefings-schedule"}
     - {label: Announcement, url: "https://www.linkedin.com/posts/blackhat-india_blackhatindia-bhindia-infosec-activity-7495034187943706624-ZaPc"}
 - year: 2026
-  event: BSides Mumbai
+  event: BSides Mumbai (provisional)
+  status: provisional
   location: Mumbai, India
   kind: talk
   title: "The Corroboration Trap: Consensus Laundering in Multi-Agent AI"
+  note: "Provisional on the published schedule."
   topics: [agentic-ai, ai-security]
   featured: true
   links:
@@ -27,7 +30,8 @@
   topics: [adversarial-ml, ai-security]
   featured: true
   links:
-    - {label: Recording, url: "https://www.youtube.com/watch?v=UxWu7d58CgE", video: true}
+    - {label: Recording (MSRC), url: "https://www.youtube.com/watch?v=UxWu7d58CgE", video: true, featured: true}
+    - {label: Announcement, url: "https://www.linkedin.com/posts/microsoft-security-response-center_bluehatindia-activity-7327197320423313409-e6pj"}
 - year: 2024
   event: SecTor
   location: Toronto, Canada
@@ -37,6 +41,7 @@
   featured: true
   links:
     - {label: Schedule, url: "https://www.blackhat.com/sector/2024/briefings/schedule/#hacking-deepfake-image-detection-system-with-white-and-black-box-attacks-40909"}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/blackhat_sector_2024/"}
     - {label: Code, url: "https://github.com/sagarbhure/Deepfake-Detector-Resilience"}
 - year: 2024
   event: SecTor
@@ -45,7 +50,7 @@
   title: "eBPFShield: Unleashing the Power of eBPF for OS Kernel Exploitation and Security"
   topics: [ebpf, network-security]
   links:
-    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/blackhat_sector_arsenal_2024/"}
 - year: 2024
   event: Black Hat Asia
   location: Singapore
@@ -54,10 +59,11 @@
   topics: [ebpf, network-security]
   links:
     - {label: Schedule, url: "https://blackhat.com/archive/asia/2024/arsenal/schedule/"}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/blackhat_asia_arsenal_2024/"}
 - year: 2024
   event: NorthSec
   location: Montréal, Canada
-  kind: training
+  kind: workshop
   title: "Machine Learning for Security Professionals: Building and Hacking ML Systems"
   topics: [adversarial-ml, ai-security]
   featured: true
@@ -71,7 +77,8 @@
   title: "Machine Learning for Security Professionals: Building and Hacking ML Systems"
   topics: [adversarial-ml, ai-security]
   links:
-    - {label: Agenda, url: "https://hitcon.org/2024/CMT/agenda/ae836f89-3606-4715-8589-1177482e991c/"}
+    - {label: Agenda, url: "https://pacific.hitcon.org/2024/CMT/agenda/ae836f89-3606-4715-8589-1177482e991c/"}
+    - {label: Recording, url: "https://www.youtube.com/watch?v=Ft4EluBhCW8", video: true, featured: true}
     - {label: Materials, url: "https://github.com/sagarbhure/HITCON-CMT-2024"}
 - year: 2024
   event: BSides Goa
@@ -87,7 +94,7 @@
   title: "eBPFShield"
   topics: [ebpf, network-security]
   links:
-    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/hitb_sec_conf_2024/"}
 - year: 2023
   event: Black Hat USA
   location: Las Vegas, USA
@@ -104,15 +111,17 @@
   title: "eBPFShield: Advanced IP-Intelligence and DNS Monitoring using eBPF"
   topics: [ebpf, network-security]
   links:
-    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/blackhat_asia_arsenal_1_2023/"}
 - year: 2023
   event: Black Hat Asia
   location: Singapore
   kind: arsenal
   title: "Post-Quantum Cryptography Library"
+  with: Shain Singh
   topics: [cryptography]
   links:
-    - {label: Demo video, url: "https://www.youtube.com/watch?v=wxPBmWPWl0U", video: true}
+    - {label: Demo video, url: "https://www.youtube.com/watch?v=wxPBmWPWl0U", video: true, featured: true}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/blackhat_asia_arsenal_2023/"}
     - {label: Code, url: "https://github.com/sagarbhure/pyoqs_sdk"}
 - year: 2023
   event: Hack in Paris
@@ -128,7 +137,7 @@
   title: "eBPFShield"
   topics: [ebpf, network-security]
   links:
-    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/"}
+    - {label: Archive, url: "https://hackingarchivesofindia.com/hacker/sagar_bhure/hitb_2023/"}
 - year: 2023
   event: APISecure
   location: Online
