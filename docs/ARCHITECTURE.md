@@ -121,7 +121,7 @@ JSON-LD blocks (`<script type="application/ld+json">`) are data, not code. Brows
 | Path | `Cache-Control` | Why |
 | --- | --- | --- |
 | `/css/*`, `/js/*` | `public, max-age=31536000, immutable` | Hugo Pipes fingerprints these files (content hash in the file name), so a new version is a new URL. |
-| `/fonts/*`, `/images/*` | `public, max-age=31536000, immutable` | Files in `static/` are not fingerprinted. **If you change a font or image, give it a new file name** (for example `portrait-960-v2.webp`), otherwise returning visitors keep the old file for up to a year. |
+| `/fonts/*`, `/images/*` | `public, max-age=604800` (7 days, no `immutable`) | Files in `static/` keep stable names because content and data files reference them directly, so they are not fingerprinted. A one-week cache without `immutable` keeps repeat visits fast while a replaced photo or font reaches returning visitors within a week. For an urgent swap, use a new file name (for example `portrait-960-v2.webp`). |
 | Everything else (HTML, `llms.txt`, `profile.json`, `sitemap.xml`, RSS, `og.png`) | `public, max-age=300, must-revalidate` (global default) | Short browser cache, so updates appear within minutes. Static Web Apps refreshes its own edge content on each deploy. |
 
 Route headers override the global `Cache-Control` for matching paths. Do not put unfingerprinted files under `static/css/` or `static/js/`.
@@ -150,14 +150,14 @@ All of these are generated from the same YAML data files as the human pages, so 
 
 `.github/workflows/azure-static-web-apps.yml`:
 
-1. Triggers: push to `main`; PRs against `main` (opened, synchronize, reopened, closed); manual dispatch.
-2. Permissions: `contents: read`, `pull-requests: write` (for the preview-URL comment). `actions/checkout` is pinned to a commit SHA and does not persist credentials. PRs from forks are not deployed (forks cannot read secrets).
-3. Concurrency: one run per PR or ref. PR runs cancel superseded runs; production runs queue and are never cancelled mid-deploy.
+1. Triggers: push to `main`; PRs against `main` (opened, synchronize, reopened, closed); manual dispatch, which deploys to production and is therefore only accepted when run from `main` (optional `ref` input: a commit SHA on `main` to redeploy).
+2. Permissions: workflow default `contents: read`. Only the PR jobs (`deploy_preview`, `close_pull_request`) get `pull-requests: write` for the preview-URL comment. Every third-party action (`actions/checkout`, `actions/upload-artifact`, `actions/download-artifact`, `Azure/static-web-apps-deploy`) is pinned to a commit SHA; checkout does not persist credentials. PRs from forks are not deployed (forks cannot read secrets).
+3. Concurrency: one group per PR (`swa-pr-<n>`, superseded runs cancelled) and a single fixed `swa-production` group for pushes and manual redeploys, which queue and are never cancelled mid-deploy. Jobs: `build` (Hugo, CSP hashes, checks, uploads `public/` as an artifact), then `deploy_production` (push/dispatch) or `deploy_preview` (PR).
 4. Install Hugo extended 0.172.2 from the GitHub release. The tarball must match both the SHA-256 pinned in the workflow and the upstream checksums file.
 5. Build: `hugo --gc --minify --baseURL https://sagarbhure.in/` (production, manual) or `hugo --gc --minify` (PR preview). Full Git history is fetched so `enableGitInfo` can be turned on for accurate `lastmod`.
 6. Copy `staticwebapp.config.json` into `public/`, then write the CSP inline-script hashes into that copy.
 7. Checks: `index.html`, `404.html`, `llms.txt`, `profile.json`, `sitemap.xml`, `robots.txt` and the config exist and are non-empty; `profile.json` and the config parse as JSON; the config is under the 20 KB limit; `sitemap.xml` and `index.xml` parse as XML; file count and size are reported against Free-plan quotas.
-8. Deploy with `Azure/static-web-apps-deploy@v1` (`skip_app_build: true`, `app_location: public`).
+8. Deploy with `Azure/static-web-apps-deploy` (v1, pinned by SHA; `skip_app_build: true`, `app_location: public`).
 9. On PR close, the `close_pull_request` job deletes the preview environment.
 
 To upgrade Hugo: change `HUGO_VERSION` and `HUGO_SHA256` together (take the `hugo_extended_<version>_linux-amd64.tar.gz` line from `hugo_<version>_checksums.txt` on the release page), build locally with the same version, then open a PR and review the preview.
@@ -201,7 +201,7 @@ Change only when a concrete need appears.
 
 ## 10. Operations
 
-- **Rollback:** `git revert` the bad commit on `main` and push; the workflow redeploys the previous state.
+- **Rollback (one click):** Actions → "Azure Static Web Apps CI/CD" → Run workflow, branch `main`, and paste the last good commit SHA into `ref`. The build verifies the SHA is an ancestor of `origin/main`, rebuilds it with the current workflow and redeploys production. Follow up with a `git revert` on `main` so the next push does not redeploy the bad change.
 - **Deployment token rotation:** reset the token in the portal (Static Web App, Overview, Manage deployment token), then update the `AZURE_STATIC_WEB_APPS_API_TOKEN` repository secret.
 - **Checking headers:** `curl -sI https://sagarbhure.in/ | grep -iE 'content-security|strict-transport|cache-control'`.
 - **CSP violations:** open DevTools on any page; violations are logged to the console. There is no reporting endpoint, by design (no third-party services).
