@@ -7,7 +7,7 @@
 {{- $events := slice }}{{ range $talks }}{{ $events = $events | append .event }}{{ end }}
 {{- $events = $events | uniq }}
 <header class="page-head">
-  <div class="wrap split">
+  <div class="wrap head-solo">
     <div>
       <p class="label"><b>●</b>&nbsp; Speaking</p>
       <h1>{{ .Params.headline | default .Title }}</h1>
@@ -17,11 +17,8 @@
         <div><dt>Events</dt><dd>{{ len $events }}</dd></div>
         <div><dt>Since</dt><dd>{{ index $years 0 }}</dd></div>
       </dl>
+      <p class="btn-row"><a class="btn primary btn-accent" href="/contact/#route-speaking">Invite me to speak <span class="arr" aria-hidden="true">→</span></a><a class="btn" href="#speaker-kit">Speaker kit</a></p>
     </div>
-    <figure class="frame stage">
-      <div class="ph"><img src="/images/stage-bh-asia-2023-1033.webp" srcset="/images/stage-bh-asia-2023-720.webp 720w, /images/stage-bh-asia-2023-1033.webp 1033w" sizes="(min-width: 1240px) 480px, (min-width: 881px) 40vw, calc(100vw - 54px)" width="1033" height="805" alt="Sagar Bhure presenting at Black Hat Asia 2023" fetchpriority="high" decoding="async"></div>
-      <figcaption><span><b>Fig. 0</b> — On stage</span><span>Black Hat Asia, Singapore, 2023</span></figcaption>
-    </figure>
   </div>
 </header>
 
@@ -61,20 +58,36 @@
         {{- end }}
       </table>
       <p class="empty" data-empty hidden>No appearances match this filter.</p>
+      <div class="inline-cta">
+        <p>Organizing an event on AI, agent or ML security?</p>
+        <a class="btn primary btn-accent" href="/contact/#route-speaking">Invite me to speak <span class="arr" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
 
-{{- with $media }}
+{{- $videos := partial "videos.html" slice }}
+{{- with $videos }}
+<section class="section tint" aria-labelledby="watch">
+  <div class="wrap">
+    {{ partial "sec-top.html" (dict "num" "02" "title" "Watch" "id" "watch" "note" (printf "%d recordings, demos and conversations. Links open on YouTube." (len .))) }}
+    {{ partial "watch-list.html" . }}
+  </div>
+</section>
+{{- end }}
+
+{{- $ytre := `(?:youtube\.com|youtu\.be)/` }}
+{{- $convos := slice }}{{ range $media }}{{ $hasYT := false }}{{ range .links }}{{ if findRE $ytre .url }}{{ $hasYT = true }}{{ end }}{{ end }}{{ if not $hasYT }}{{ $convos = $convos | append . }}{{ end }}{{ end }}
+{{- with $convos }}
 <section class="section" aria-labelledby="interviews">
   <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" "02" "title" "Interviews & podcasts" "id" "interviews" "note" "Conversations recorded at or around conferences.") }}
+    {{ partial "sec-head.html" (dict "num" (cond (gt (len $videos) 0) "03" "02") "title" "Interviews & podcasts" "id" "interviews" "note" "Conversations recorded at or around conferences. Recordings on YouTube are listed under Watch.") }}
     <div>
       <table class="ledger">
         <caption class="sr-only">Interviews and podcasts</caption>
         <thead><tr><th scope="col">Year</th><th scope="col">Conversation</th><th scope="col">Format</th></tr></thead>
         <tbody>
-        {{- range $i, $m := sort . "year" "desc" }}
+        {{- range $i, $m := (sort (where . "year" "!=" nil) "year" "desc") | append (where . "year" "==" nil) }}
           {{ partial "talk-row.html" (dict "t" $m "year" true) }}
         {{- end }}
         </tbody>
@@ -84,11 +97,11 @@
 </section>
 {{- end }}
 
-{{- $short := .Params.bio_short | default (printf "Sagar Bhure is a %s on %s at %s and a security researcher. He is the initial author and co-lead of the OWASP Machine Learning Security Top 10 and leads OWASP eBPFShield. He has presented at Black Hat USA, Asia and India, SecTor, NorthSec, HITCON and Microsoft BlueHat India." $p.role $p.employerTeam $p.employer) }}
+{{- $short := .Params.bio_short | default (printf "Sagar Bhure is a %s at %s working on %s, and a security researcher. He is the initial author and co-lead of the OWASP Machine Learning Security Top 10 and leads OWASP eBPFShield. He has presented at Black Hat USA, Asia and India, SecTor, NorthSec, HITCON and Microsoft BlueHat India." $p.role $p.employer (lower $p.focus)) }}
 {{- $long := .Params.bio_long | default .Params.bio | default (printf "%s His research covers the security of autonomous and multi-agent systems, adversarial machine learning and AI supply-chain security. From 2020 to 2025 he worked at F5 on network, DNS and application security, and is an inventor on a granted US patent for detecting malicious DNS requests with machine learning. Earlier he worked at Qualcomm and PTC. He holds a dual degree (B.Tech and M.Tech) in Aerospace Engineering from IIT Kanpur." $short) }}
 <section class="section" aria-labelledby="speaker-kit">
   <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" (cond (gt (len $media) 0) "03" "02") "title" "Speaker kit" "id" "speaker-kit" "note" "For organizers. Use either bio as written.") }}
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" (add 2 (add (cond (gt (len $videos) 0) 1 0) (cond (gt (len $convos) 0) 1 0)))) "title" "Speaker kit" "id" "speaker-kit" "note" "For organizers. Use either bio as written.") }}
     <div>
     <div class="kit">
       <div class="kit-bios">
@@ -107,10 +120,17 @@
       </figure>
     </div>
     <div class="kit-cta">
-      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-      <p class="kit-mail">Inviting me to speak? <a href="{{ printf "mailto:%s?subject=%s" $p.email "Speaking%20invitation" | safeURL }}">Email with the subject “Speaking invitation”</a>, or see <a href="/contact/">all contact routes</a>.</p>
+      <p class="kit-mail">Organizers may use either bio, edited for length. To invite me, <a href="{{ printf "mailto:%s?subject=%s" $p.email "Speaking%20invitation" | safeURL }}">email with the subject “Speaking invitation”</a>.</p>
     </div>
     </div>
   </div>
 </section>
+{{- with hugo.Data.presence }}
+<section class="section tint" aria-labelledby="public-record">
+  <div class="wrap sec-grid">
+    {{ partial "sec-head.html" (dict "num" (printf "%02d" (add 3 (add (cond (gt (len $videos) 0) 1 0) (cond (gt (len $convos) 0) 1 0)))) "title" "Public record" "id" "public-record" "note" "Where others have listed or announced my talks, and profiles I keep.") }}
+    {{ partial "presence.html" (slice (dict "title" "Mentions" "kinds" (slice "mention")) (dict "title" "Profiles" "kinds" (slice "profile"))) }}
+  </div>
+</section>
+{{- end }}
 {{ end }}
