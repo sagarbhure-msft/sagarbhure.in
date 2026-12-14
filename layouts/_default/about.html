@@ -1,21 +1,38 @@
 {{ define "main" }}
 {{- $p := hugo.Data.profile }}
 {{- $r := hugo.Data.research }}
-<header class="page-head page-head--split">
+<header class="page-head">
   <div class="wrap split split--portrait">
     <div>
       <p class="label"><b>●</b>&nbsp; About</p>
       <h1>{{ .Params.headline | default .Title }}</h1>
       {{- with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+      <dl class="stat-row">
+        <div><dt>Now</dt><dd>{{ $p.employer }}</dd></div>
+        <div><dt>Based in</dt><dd>{{ $p.location }}</dd></div>
+        {{- with $r.education }}{{ with index . 0 }}<div><dt>Studied at</dt><dd>{{ replaceRE `^Indian Institute of Technology,?\s*` "IIT " .school }}</dd></div>{{ end }}{{ end }}
+      </dl>
     </div>
-    <figure class="portrait about-portrait">
-      <picture>
-        <source type="image/webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 981px) 340px, (min-width: 600px) 50vw, 80vw">
-        <img src="/images/portrait.jpg" width="960" height="1200" alt="Portrait of Sagar Bhure" loading="eager" decoding="async">
-      </picture>
+    <figure class="frame about-portrait">
+      <div class="ph">
+        <img src="/images/portrait-960.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 1240px) 380px, (min-width: 881px) 30vw, 380px" width="960" height="1200" alt="Portrait of Sagar Bhure" fetchpriority="high" decoding="async">
+      </div>
+      <figcaption><span><b>Fig. 0</b> — Sagar Bhure</span><span>{{ $p.employerTeam }}</span></figcaption>
     </figure>
   </div>
 </header>
+
+{{- $quote := .Params.pullquote }}
+{{- with $quote }}
+<section class="tint" aria-label="A working rule">
+  <div class="wrap pull-wrap">
+    <p class="label"><b>§ 00</b>&nbsp; A working rule</p>
+    <figure class="pullquote" data-reveal>
+      <blockquote>{{ . | markdownify }}</blockquote>
+    </figure>
+  </div>
+</section>
+{{- end }}
 
 <section class="section" aria-labelledby="s-story">
   <div class="wrap sec-grid">
@@ -29,9 +46,9 @@
     {{ partial "sec-head.html" (dict "num" "02" "title" "Experience" "id" "s-exp") }}
     <ol class="timeline">
       {{- range $p.experience }}
-      <li>
+      <li data-reveal>
         <span class="when">{{ .from }} – {{ if eq (lower (string .to)) "present" }}present{{ else }}{{ .to }}{{ end }}</span>
-        <h3>{{ .org }} <span class="muted role">· {{ .role }}</span></h3>
+        <h3>{{ .org }} <span class="role">· {{ .role }}</span></h3>
         {{- with .team }}<p class="team label">{{ . }}</p>{{ end }}
         {{- with .note }}<p>{{ . }}</p>{{ end }}
       </li>

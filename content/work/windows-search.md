@@ -1,6 +1,7 @@
 ---
 title: "Windows Search"
-summary: "At Microsoft I design and ship intelligent retrieval and search capabilities for Windows: adaptive indexing, on-device AI, semantic search and AI-assisted developer experiences."
+summary: "I design and ship intelligent retrieval for Windows: adaptive indexing, on-device AI, semantic search and AI-assisted developer experiences, at Windows scale."
+dek: "Intelligent retrieval and search on Windows, as described in my public profile."
 weight: 6
 kind: "At Microsoft"
 role: "Senior Software Engineer"

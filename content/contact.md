@@ -1,7 +1,8 @@
 ---
 title: "Contact"
 layout: contact
-lede: "Email is the best way to reach me. Pick the route that matches your note so it reaches the right pile, and expect a reply when I can give it proper attention."
+lede: "Email is the best way to reach me. Pick the route that fits so your note reaches the right pile, and I'll reply when I can give it proper attention."
+cta: "Start with a few lines about what you're working on."
 description: "How to contact Sagar Bhure about speaking invitations, research collaboration and advisory inquiries."
 routes:
   - label: "Speaking invitation"

@@ -1,7 +1,7 @@
 ---
 title: "Advisory"
 layout: advisory
-lede: "I'm selectively available for a small number of focused engagements, subject to my employer's policies and a conflict review. If your problem sits where AI systems meet security, it may be a fit."
+lede: "I'm selectively available for a few focused engagements where AI systems meet security, subject to my employer's policies and a conflict review."
 description: "Advisory work from Sagar Bhure: AI and agent security reviews, AI engineering and architecture, security research collaboration, and talks, workshops and trainings."
 ---
 

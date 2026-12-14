@@ -1,6 +1,7 @@
 ---
 title: "Deepfake Detector Resilience"
-summary: "An open-source framework for testing deepfake image detectors against white-box and black-box adversarial attacks, presented at SecTor 2024 and Microsoft BlueHat India 2025."
+summary: "A deepfake detector is itself a model, so it can be attacked. An open framework for testing detectors against white-box and black-box adversarial attacks."
+dek: "Testing whether deepfake detectors hold up against an attacker who knows they're there."
 weight: 5
 kind: "Research"
 role: "Researcher and author"

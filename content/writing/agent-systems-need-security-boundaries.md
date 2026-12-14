@@ -1,7 +1,7 @@
 ---
-title: "Agent swarms are distributed systems. Secure them like one."
+title: "Agreement isn't evidence: secure agent swarms like distributed systems"
 date: 2026-11-12
-summary: "Once agents delegate to each other, share memory and hold tool credentials, a swarm stops being a chatbot and starts being an internal network. Decades of distributed-systems lessons apply, especially the one about agreement."
+summary: "Once agents delegate, share memory and hold tool credentials, a swarm is an internal network. Distributed systems already taught us the hard lesson: agreement isn't evidence."
 tags: ["agentic-ai", "ai-security", "distributed-systems"]
 draft: false
 review: true

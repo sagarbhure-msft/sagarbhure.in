@@ -1,7 +1,7 @@
 {{- /* Context: page collection of writing posts */ -}}
 <ul class="post-list">
   {{- range . }}
-  <li>
+  <li data-reveal>
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
     <div>
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>

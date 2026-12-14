@@ -1,6 +1,7 @@
 ---
 title: "Detecting Malicious DNS Requests with Machine Learning"
-summary: "A granted US patent (US12341786B1, assigned to F5) on classifying DNS requests with a trained model at a traffic management device and blocking the malicious ones before resolution."
+summary: "A granted US patent (US12341786B1, F5): classify each DNS request with a trained model at the traffic manager and block malicious ones before resolution."
+dek: "Blocking malicious DNS requests with a trained model, before they resolve."
 weight: 4
 kind: "At F5"
 role: "Inventor"

@@ -1,6 +1,7 @@
 ---
 title: "pyoqs_sdk: Post-Quantum Cryptography for Python"
-summary: "A Python 3 wrapper around the Open Quantum Safe liboqs C library, giving developers one API for post-quantum key encapsulation and signatures. Shown at Black Hat Asia 2023 Arsenal."
+summary: "Post-quantum experiments stall where C libraries meet Python apps. pyoqs_sdk wraps liboqs in one API for KEMs and signatures, shown at Black Hat Asia 2023 Arsenal."
+dek: "One Python API for post-quantum key encapsulation and signatures."
 weight: 7
 kind: "Open source"
 role: "Author"

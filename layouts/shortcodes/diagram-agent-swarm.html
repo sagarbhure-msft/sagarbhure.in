@@ -1,6 +1,6 @@
 <figure class="diagram">
-<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Agent swarm threat model, scrollable">
-<svg viewBox="0 0 800 470" style="min-width:620px" role="img" aria-labelledby="swarm-t swarm-d" xmlns="http://www.w3.org/2000/svg">
+<div class="diagram-scroll" tabindex="0" role="group" aria-label="Agent swarm threat model, scrollable">
+<svg viewBox="0 0 800 470" role="img" aria-labelledby="swarm-t swarm-d" xmlns="http://www.w3.org/2000/svg">
 <title id="swarm-t">Threat model for a planner, worker and reviewer agent swarm</title>
 <desc id="swarm-d">A user task enters a planner agent, which delegates to three worker agents and holds delegated capability over privileged tools. A reviewer agent checks worker output before a decision is acted on. All agents share a memory or context store inside a single trust domain. Numbered attacker path: one, untrusted content injects into a worker; two, the worker writes into shared memory, which persists; three, other agents read the poisoned memory back; four, agreement between agents that consumed the same input is accepted by the reviewer as corroboration and becomes an action.</desc>
 <defs>

@@ -1,6 +1,7 @@
 ---
 title: "Security of Autonomous Agent Swarms"
-summary: "Research on what happens after one agent in a multi-agent system is compromised: lateral movement, persistence through shared memory, and agreement between agents that is mistaken for evidence."
+summary: "Compromise one over-trusted agent and you don't get a jailbroken chatbot; you get initial access to a swarm. This research maps what happens next."
+dek: "Treating multi-agent AI like the internal network it has become."
 weight: 1
 kind: "Research"
 role: "Researcher and speaker"

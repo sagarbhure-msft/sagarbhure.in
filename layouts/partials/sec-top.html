@@ -1,0 +1,13 @@
+{{- /* Top-aligned section header. Params: num, title, id, note (optional), more, moreLabel (optional) */ -}}
+<div class="sec-top" data-reveal>
+  <div>
+    <span class="num">§ {{ .num }}</span>
+    <h2 id="{{ .id }}">{{ .title }}</h2>
+  </div>
+  {{- if or .note .more }}
+  <div>
+    {{- with .note }}<p>{{ . }}</p>{{ end }}
+    {{- with .more }}<a class="more" href="{{ . }}">{{ $.moreLabel }}</a>{{ end }}
+  </div>
+  {{- end }}
+</div>

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article>
   <header class="page-head">
-    <div class="wrap">
+    <div class="wrap head-grid">
       <p class="label"><a href="/writing/">Writing</a> <span aria-hidden="true">/</span> <time datetime="{{ .Date.Format "2006-01-02" }}"><b>{{ .Date.Format "2 January 2006" }}</b></time></p>
       <h1>{{ .Title }}</h1>
       {{- with .RawSummary }}<p class="lede">{{ . | markdownify }}</p>{{ end }}

@@ -1,7 +1,7 @@
 ---
-title: "eBPF as a security primitive"
+title: "eBPF as a security primitive, and why it cuts both ways"
 date: 2026-07-21
-summary: "eBPF lets you run small, verified programs at the kernel's own decision points. Building eBPFShield taught me what that buys a defender, what it doesn't, and why the same power deserves suspicion."
+summary: "Small, verified programs at the kernel's own decision points. What building eBPFShield taught me about what that buys a defender, what it doesn't, and why it deserves suspicion."
 tags: ["ebpf", "network-security", "kernel"]
 draft: false
 review: true
