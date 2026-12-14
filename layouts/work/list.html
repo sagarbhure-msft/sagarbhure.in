@@ -1,8 +1,7 @@
 {{ define "main" }}
 {{ partial "page-head.html" . }}
-<section class="section" aria-labelledby="s-projects">
-  <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" "01" "title" "Projects" "id" "s-projects") }}
+<section class="section section--flush" aria-label="Projects">
+  <div class="wrap">
     <div>
       {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
       {{- $pages := .RegularPages.ByWeight }}
