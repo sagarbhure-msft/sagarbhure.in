@@ -8,7 +8,7 @@
     {{ partial "sec-head.html" (dict "num" "01" "title" "Research threads" "id" "s-threads" "note" "Open questions I am investigating now.") }}
     <div class="areas">
       {{- range $i, $t := $r.research_threads }}
-      <article class="area" id="thread-{{ $t.id }}">
+      <article class="area" data-reveal id="thread-{{ $t.id }}">
         <span class="label"><b>{{ printf "%02d" (add $i 1) }}</b></span>
         <h3>{{ $t.title }}</h3>
         <p>{{ $t.note }}</p>
@@ -35,7 +35,7 @@
     {{ partial "sec-head.html" (dict "num" "03" "title" "Open-source leadership" "id" "open-source" "note" "Community standards and tools, mostly under OWASP.") }}
     <div class="cards">
       {{- range $r.open_source }}
-      <article class="card">
+      <article class="card" data-reveal>
         <span class="label"><b>{{ .role }}</b></span>
         <h3><a href="{{ .url }}" rel="noopener">{{ .name }}</a></h3>
         <p>{{ .note }}</p>

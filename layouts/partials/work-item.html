@@ -1,7 +1,7 @@
 {{- /* One work page as a .work-item. Context: dict "p" (page), "n" (index, 1-based), optional "h" (heading tag, default h3) */ -}}
 {{- $p := .p }}
 {{- $h := .h | default "h3" }}
-<li class="work-item">
+<li class="work-item" data-reveal>
   <span class="n" aria-hidden="true">{{ printf "%02d" .n }}</span>
   <div>
     {{ printf "<%s>" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $h | safeHTML }}

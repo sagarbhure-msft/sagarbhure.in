@@ -1,6 +1,6 @@
 {{- /* Page header. Context: page. Optional .Params.kicker and .Params.lede */ -}}
 <header class="page-head">
-  <div class="wrap">
+  <div class="wrap head-grid">
     <p class="label"><b>●</b>&nbsp; {{ .Params.kicker | default (.Title) }}</p>
     <h1>{{ .Params.headline | default .Title }}</h1>
     {{- with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}

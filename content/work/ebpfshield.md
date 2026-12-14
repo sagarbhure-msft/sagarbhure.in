@@ -1,6 +1,7 @@
 ---
 title: "eBPFShield"
-summary: "An OWASP project that uses eBPF to tie every outbound connection and DNS query on a Linux host back to the process that made it, and checks destinations against threat-intelligence feeds."
+summary: "Packet captures tell you which address; eBPFShield tells you which process. An OWASP tool that ties connections and DNS queries to the binary behind them."
+dek: "Kernel-level context that links each connection and DNS query to a process."
 weight: 3
 kind: "Open source"
 role: "Author and OWASP project lead"

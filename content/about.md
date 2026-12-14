@@ -1,11 +1,12 @@
 ---
 title: "About"
 layout: about
-lede: "I'm an engineer who drifted from aerospace into graphics, then into systems, security and search. The thread through all of it is the same question: what does this system do when its inputs stop being friendly?"
+lede: "I started in aerospace, writing programs that read messy physical signals. Every role since has asked a version of the same question: what does this system do when its inputs stop being friendly?"
+pullquote: "I'd rather ship a smaller check that runs everywhere than a perfect one that runs nowhere."
 description: "Sagar Bhure's professional journey from IIT Kanpur aerospace engineering through PTC, Qualcomm and F5 to Windows Search at Microsoft, plus his engineering principles and research interests."
 ---
 
-I studied aerospace engineering at **IIT Kanpur**, finishing a dual degree (B.Tech and M.Tech) in 2017. My thesis used digital image processing to analyze dispersion in composites and the architecture of porous scaffolds. It was my first serious encounter with a pattern I keep returning to: turning messy physical signals into something a program can reason about. The [thesis code is public](https://github.com/sagarbhure/MasterThesis).
+I studied aerospace engineering at **IIT Kanpur**, finishing a dual degree (B.Tech and M.Tech) in 2017. My thesis used digital image processing to analyze dispersion in composites and the architecture of porous scaffolds. It was my first serious encounter with a pattern I keep returning to: turning noisy measurements into something a program can reason about. The [thesis code is public](https://github.com/sagarbhure/MasterThesis).
 
 At **PTC** (2017 to 2019) I worked on graphics in Creo: graphics performance, the Ansys Live integration, and markerless pose detection. Graphics teaches you to respect the frame budget. Every millisecond is accounted for, and a clever idea that misses the budget is not a clever idea.
 

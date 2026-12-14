@@ -6,6 +6,9 @@
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")})();</script>
 <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+{{- if .IsHome }}
+<link rel="preload" as="image" href="/images/portrait-960.webp" imagesrcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" imagesizes="(min-width: 1240px) 460px, (min-width: 881px) 36vw, 420px" fetchpriority="high">
+{{- end }}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ partial "seo/head-meta.html" . }}

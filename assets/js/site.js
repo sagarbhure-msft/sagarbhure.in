@@ -47,22 +47,37 @@
     window.matchMedia("(min-width: 881px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
   }
 
-  // System map: one active layer at a time
-  document.querySelectorAll("[data-sysmap]").forEach(function (fig) {
-    var keys = fig.querySelectorAll(".map-keys button");
-    var layers = fig.querySelectorAll(".layer");
-    var items = fig.querySelectorAll(".map-detail li");
-    function select(id) {
-      keys.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.layer === id)); });
-      layers.forEach(function (g) { g.classList.toggle("on", g.dataset.layer === id); });
-      items.forEach(function (li) { li.hidden = li.dataset.layer !== id; });
-    }
-    keys.forEach(function (b) { b.addEventListener("click", function () { select(b.dataset.layer); }); });
-    layers.forEach(function (g) { g.addEventListener("click", function () { select(g.dataset.layer); }); });
-    fig.classList.add("is-live");
-    if (keys.length) select(keys[0].dataset.layer);
-  });
+  // Header hairline once the page scrolls
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { header.classList.toggle("is-scrolled", window.scrollY > 8); ticking = false; });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
+  // Scroll reveal: opt-in only when motion is allowed and IntersectionObserver exists
+  var reveals = document.querySelectorAll("[data-reveal]");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reveals.length && !calm && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    reveals.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add("in"); return; }
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      if (sib > 0) el.style.transitionDelay = Math.min(sib, 4) * 70 + "ms";
+      io.observe(el);
+    });
+    doc.classList.add("reveal-on");
+  }
   // Speaking filters
   document.querySelectorAll("[data-talks]").forEach(function (root) {
     var bar = root.querySelector("[data-filters]");

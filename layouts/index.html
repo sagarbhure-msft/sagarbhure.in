@@ -2,121 +2,183 @@
 {{- $p := hugo.Data.profile }}
 {{- $r := hugo.Data.research }}
 {{- $talks := hugo.Data.talks }}
+{{- $years := slice }}{{ range $talks }}{{ $years = $years | append .year }}{{ end }}
+{{- $since := index ($years | uniq | sort) 0 }}
+{{- $events := slice }}{{ $countries := slice }}
+{{- range $talks }}
+  {{- $events = $events | append .event }}
+  {{- with .location }}{{ if ne . "Online" }}{{ $countries = $countries | append (index (last 1 (split . ", ")) 0) }}{{ end }}{{ end }}
+{{- end }}
+{{- $events = $events | uniq }}{{ $countries = $countries | uniq }}
+{{- $bh := slice }}{{ $other := slice }}
+{{- range $events }}{{ if hasPrefix . "Black Hat" }}{{ $bh = $bh | append . }}{{ else }}{{ $other = $other | append . }}{{ end }}{{ end }}
+{{- $granted := where $r.patents "status" "Granted" }}
+{{- $published := sub (len $r.patents) (len $granted) }}
+{{- $owasp := index $r.open_source 0 }}
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="label"><b>●</b>&nbsp; Engineer · Security researcher</p>
       <h1 id="hero-title">{{ with .Params.headline }}{{ replace (htmlEscape .) "intelligent systems" "<em>intelligent systems</em>" | safeHTML }}{{ else }}I build <em>intelligent systems</em> and research how they fail.{{ end }}</h1>
-      <p class="lede">{{ with .Params.lede }}{{ . }}{{ else }}I'm Sagar Bhure, a {{ $p.role }} on {{ $p.employerTeam }} at {{ $p.employer }}. Outside that work, my research explores AI security, autonomous agents, and eBPF-based network defense.{{ end }}</p>
-      <dl class="hero-meta">
-        <div><dt>Now</dt><dd>{{ $p.employer }} · {{ $p.employerTeam }}</dd></div>
-        <div><dt>Open source</dt><dd>OWASP ML Security Top 10, co-lead</dd></div>
-        <div><dt>Speaking</dt><dd>Black Hat, SecTor, NorthSec</dd></div>
-      </dl>
+      <p class="lede">{{ with .Params.lede }}{{ . }}{{ else }}I'm Sagar Bhure, a {{ $p.role }} on {{ $p.employerTeam }} at {{ $p.employer }}.{{ end }}</p>
+      <div class="btn-row">
+        <a class="btn primary" href="#s-work">See selected work <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn" href="/contact/#route-speaking">Invite me to speak <span class="arr" aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <div class="hero-fig">
-      {{ partial "system-map.html" . }}
+    <figure class="frame hero-fig">
+      <div class="ph">
+        <img src="/images/portrait-960.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 1240px) 460px, (min-width: 881px) 36vw, 420px" width="960" height="1200" alt="Portrait of Sagar Bhure" fetchpriority="high" decoding="async">
+      </div>
+      <figcaption><span><b>Fig. 0</b> — Sagar Bhure</span><span>{{ $p.employer }} · {{ $p.employerTeam }}</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="proof" aria-label="At a glance">
+  <div class="wrap">
+    <ul class="proof-grid">
+      <li data-reveal><span class="big">{{ len $talks }}</span><span class="label">Talks since {{ $since }}</span></li>
+      <li data-reveal><span class="big">{{ len $granted }}</span><span class="label">US patent granted · {{ $published }} published application{{ if ne $published 1 }}s{{ end }}</span></li>
+      <li data-reveal><span class="big"><em>Top</em> 10</span><span class="label">{{ replace $owasp.name "Machine Learning" "ML" }} · {{ lower $owasp.role }}</span></li>
+      <li data-reveal><span class="big">{{ len $events }}</span><span class="label">Events across {{ len $countries }} countries</span></li>
+    </ul>
+    <div class="venues">
+      <span class="label">On stage at</span>
+      <ul>{{ range ($bh | append $other) }}<li>{{ . }}</li>{{ end }}</ul>
     </div>
   </div>
 </section>
 
-{{- $n := 0 }}
-{{- $featured := where (where site.RegularPages "Section" "work") "Params.featured" true }}
-{{- $n = add $n 1 }}
+<section class="section band" aria-labelledby="s-map">
+  <div class="wrap">
+    <div class="strata-head" data-reveal>
+      <div>
+        <span class="label"><b>§ 01</b>&nbsp; Fig. 1</span>
+        <h2 id="s-map">Where my work <em>sits</em></h2>
+      </div>
+      <p>The stack intelligent software runs on, from agents at the top to the kernel underneath, with the projects that live at each layer.</p>
+    </div>
+    {{ partial "system-map.html" . }}
+    <div class="strata-foot"><span class="label">Agents → kernel</span><a class="more" href="/work/">All work</a></div>
+  </div>
+</section>
+
+{{- $featured := (where (where site.RegularPages "Section" "work") "Params.featured" true).ByWeight }}
 <section class="section" aria-labelledby="s-work">
-  <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Selected work" "id" "s-work" "note" "Projects, and what I contributed to them.") }}
-    <div>
-      {{- if $featured }}
-      <ol class="work-list">
-        {{- range $i, $w := first 4 $featured.ByWeight }}
-        {{ partial "work-item.html" (dict "p" $w "n" (add $i 1)) }}
+  <div class="wrap">
+    {{ partial "sec-top.html" (dict "num" "02" "title" "Selected work" "id" "s-work" "note" "Projects, and what I contributed to each." "more" "/work/" "moreLabel" "All work") }}
+    {{- with $featured }}
+    {{- $f := index . 0 }}
+    <article class="feature" data-reveal>
+      <div>
+        <p class="meta-row label"><span class="n">01</span><span>{{ $f.Params.kind }}{{ with $f.Params.years }} · {{ . }}{{ end }}</span></p>
+        <h3><a href="{{ $f.RelPermalink }}">{{ $f.Title }}</a></h3>
+        <p>{{ $f.Summary | plainify | safeHTML }}</p>
+        {{- with $f.Params.stack }}<ul class="chips" aria-label="Topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        <a class="card-link" href="{{ $f.RelPermalink }}" aria-label="Read case study: {{ $f.Title }}">Read case study</a>
+      </div>
+      {{- $sc := index (findRESubmatch `\{\{<\s*(diagram-[a-z0-9-]+)` $f.RawContent 1) 0 }}
+      <figure class="feature-fig">
+        {{- if $sc }}
+        {{ replace ($f.RenderString (printf "{{< %s >}}" (index $sc 1))) `tabindex="0"` "" | safeHTML }}
+        {{- else }}
+        <img src="/images/stage-bh-asia-2023-720.webp" width="720" height="561" alt="Sagar Bhure presenting at Black Hat Asia 2023" loading="lazy" decoding="async">
         {{- end }}
-      </ol>
-      {{- else }}
-      <p>Case studies are being written up. Meanwhile, see <a href="/research/">research</a> and <a href="/speaking/">talks</a>.</p>
+        <figcaption class="cap"><span class="label">Fig. 2 — {{ $f.Title }}</span><span class="label">Diagram</span></figcaption>
+      </figure>
+    </article>
+    <ul class="wcards">
+      {{- range $i, $w := first 3 (after 1 .) }}
+      <li class="wcard" data-reveal>
+        <div class="top"><span class="n">{{ printf "%02d" (add $i 2) }}</span><span>{{ $w.Params.kind }}</span></div>
+        <h3><a href="{{ $w.RelPermalink }}">{{ $w.Title }}</a></h3>
+        <p>{{ $w.Params.dek | default ($w.Summary | plainify) }}</p>
+        <span class="card-link" aria-hidden="true">Read case study</span>
+      </li>
       {{- end }}
-      <a class="more" href="/work/">All work</a>
-    </div>
+    </ul>
+    {{- else }}
+    <p>Case studies are being written up. Meanwhile, see <a href="/research/">research</a> and <a href="/speaking/">talks</a>.</p>
+    {{- end }}
   </div>
 </section>
 
-
-{{- $n = add $n 1 }}
-<section class="section" aria-labelledby="s-areas">
-  <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Current research" "id" "s-areas" "note" "Questions I keep returning to.") }}
-    <div>
-      <ul class="topic-line">
-        {{- range $r.research_threads }}
-        <li><a href="/research/#thread-{{ .id }}">{{ .title }}</a></li>
-        {{- end }}
-      </ul>
-      <a class="more" href="/research/">Research, patents and open source</a>
-    </div>
-  </div>
-</section>
-
-{{- $n = add $n 1 }}
-<section class="section" aria-labelledby="s-talks">
-  <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Selected talks" "id" "s-talks" "note" (printf "%d appearances since %d." (len $talks) (index (sort $talks "year") 0).year)) }}
-    <div>
-      {{- $sel := slice }}{{ $seen := slice }}
-      {{- range where $talks "featured" true }}
-        {{- $key := lower (substr .title 0 24) }}
-        {{- if not (in $seen $key) }}{{ $sel = $sel | append . }}{{ $seen = $seen | append $key }}{{ end }}
+{{- $sel := slice }}{{ $seen := slice }}
+{{- range where $talks "featured" true }}
+  {{- $key := lower (substr .title 0 24) }}
+  {{- if not (in $seen $key) }}{{ $sel = $sel | append . }}{{ $seen = $seen | append $key }}{{ end }}
+{{- end }}
+<section class="section tint" aria-labelledby="s-talks">
+  <div class="wrap">
+    {{ partial "sec-top.html" (dict "num" "03" "title" "Talks" "id" "s-talks" "note" (printf "%d appearances since %d, from main-track briefings to Arsenal demos and trainings." (len $talks) $since) "more" "/speaking/" "moreLabel" "All talks and interviews") }}
+    {{- with $sel }}{{ $t := index . 0 }}
+    <article class="talk-feature" data-reveal>
+      <figure class="photo">
+        <img src="/images/stage-bh-asia-2023-1033.webp" srcset="/images/stage-bh-asia-2023-720.webp 720w, /images/stage-bh-asia-2023-1033.webp 1033w" sizes="(min-width: 1240px) 680px, (min-width: 881px) 55vw, 100vw" width="1033" height="805" alt="Sagar Bhure presenting at Black Hat Asia 2023" loading="lazy" decoding="async">
+        <figcaption>Black Hat Asia, Singapore, 2023</figcaption>
+      </figure>
+      <div>
+        <p class="kicker label"><b>Latest · {{ $t.year }}</b><span>{{ partial "kind-label.html" $t.kind }}</span></p>
+        <h3>{{ $t.title }}</h3>
+        <p class="v">{{ $t.event }}{{ with $t.location }} · {{ . }}{{ end }}</p>
+        {{- with $t.links }}<div class="links">{{ range . }}<a href="{{ .url }}" rel="noopener">{{ .label }}<span aria-hidden="true"> ↗</span></a>{{ end }}</div>{{ end }}
+      </div>
+    </article>
+    <ul class="talk-list">
+      {{- range first 4 (after 1 .) }}
+      <li data-reveal>
+        <span class="y">{{ .year }}</span>
+        <span class="t">{{ .title }}</span>
+        <span class="v">{{ .event }}</span>
+        <span class="k">{{ partial "kind-label.html" .kind }}</span>
+        {{- with .links }}<span class="links">{{ range . }}<a href="{{ .url }}" rel="noopener">{{ .label }}{{ if .video }}<span class="sr-only"> (video)</span>{{ end }}<span aria-hidden="true"> ↗</span></a>{{ end }}</span>{{ end }}
+      </li>
       {{- end }}
-      <table class="ledger talks">
-        <caption class="sr-only">Selected talks</caption>
-        <thead><tr><th scope="col">Year</th><th scope="col">Talk</th><th scope="col">Format</th></tr></thead>
-        <tbody>
-        {{- range $sel }}
-          {{ partial "talk-row.html" (dict "t" . "year" true) }}
-        {{- end }}
-        </tbody>
-      </table>
-      <a class="more" href="/speaking/">All talks and interviews</a>
-    </div>
+    </ul>
+    {{- end }}
   </div>
 </section>
 
 {{- $posts := first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}
-{{- if $posts }}
-{{- $n = add $n 1 }}
+{{- with $posts }}
 <section class="section" aria-labelledby="s-writing">
-  <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "Writing" "id" "s-writing" "note" "Notes from the lab.") }}
-    <div>
-      {{ partial "post-list.html" $posts }}
-      <a class="more" href="/writing/">All writing</a>
-    </div>
+  <div class="wrap">
+    {{- $writingNote := "Essays on securing agents, models and the kernel." }}{{ with site.GetPage "/writing" }}{{ with .Params.lede | default .Description }}{{ $writingNote = . }}{{ end }}{{ end }}
+{{ partial "sec-top.html" (dict "num" "04" "title" "Writing" "id" "s-writing" "note" $writingNote "more" "/writing/" "moreLabel" "All writing") }}
+    <ul class="wcols">
+      {{- range . }}
+      <li class="wcol" data-reveal>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Params.dek | default (.Summary | plainify | truncate 180) }}</p>
+      </li>
+      {{- end }}
+    </ul>
   </div>
 </section>
 {{- end }}
 
-{{- $n = add $n 1 }}
-<section class="section" aria-labelledby="s-bio">
-  <div class="wrap sec-grid">
-    {{ partial "sec-head.html" (dict "num" (printf "%02d" $n) "title" "About" "id" "s-bio") }}
-    <div class="bio-short">
-      <p class="bio-lead">{{ $p.summary }}</p>
-      {{- with $r.education }}{{ with index . 0 }}
-      {{- $orgs := slice }}{{ range after 1 $p.experience }}{{ $orgs = $orgs | append .org }}{{ end }}
-      <p class="muted">Before {{ $p.employer }}: {{ delimit $orgs ", " " and " }}. {{ .degree }}, {{ .school }}.</p>
-      {{- end }}{{ end }}
+<section class="section" aria-label="About in brief">
+  <div class="wrap pull-wrap" data-reveal>
+    <p class="label"><b>§ 05</b>&nbsp; In brief</p>
+    <div>
+      <p class="pull">{{ $p.summary }}</p>
       <a class="more" href="/about/">More about me</a>
     </div>
   </div>
 </section>
 
-<section class="section cta-band" aria-labelledby="s-cta">
+{{- $contact := site.GetPage "/contact" }}
+<section class="section band" aria-labelledby="s-cta">
   <div class="wrap">
-    <div class="cta">
-      <h2 class="statement" id="s-cta">Working on the security of <em>intelligent systems</em>? I'd like to hear about it.</h2>
-      <p class="muted cta-note">Write with a specific subject so your note reaches the right pile. Advisory work is also <a href="/advisory/">selectively available</a>.</p>
+    <div class="cta-top" data-reveal>
+      <h2 class="cta-line" id="s-cta">Working on the security of <em>intelligent systems</em>? Let's talk.</h2>
+      <p>{{ with $contact }}{{ with .Params.cta }}{{ . }} {{ end }}{{ end }}Pick the subject that fits so your note reaches the right pile.</p>
     </div>
     {{ partial "contact-routes.html" (dict "advisory" false) }}
+      <p class="routes-aside"><a class="more" href="/advisory/">Also: selective advisory</a></p>
   </div>
 </section>
 {{ end }}

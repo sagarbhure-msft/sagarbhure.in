@@ -1,6 +1,7 @@
 ---
 title: "OWASP Machine Learning Security Top 10"
-summary: "A community taxonomy of the ten most critical attack classes against machine learning systems. I contributed the initial version with Shain Singh and co-lead the project."
+summary: "Ten named attack classes that give ML teams a shared threat-modeling vocabulary. I wrote the initial version with Shain Singh and co-lead the OWASP project."
+dek: "A shared vocabulary for attacks on machine learning systems."
 weight: 2
 kind: "Open source"
 role: "Initial author and co-lead"

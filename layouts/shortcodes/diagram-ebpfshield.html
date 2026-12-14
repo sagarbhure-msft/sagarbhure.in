@@ -1,6 +1,6 @@
 <figure class="diagram">
-<div class="diagram-scroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="eBPFShield architecture diagram, scrollable">
-<svg viewBox="0 0 800 490" style="min-width:600px" role="img" aria-labelledby="ebpf-t ebpf-d" xmlns="http://www.w3.org/2000/svg">
+<div class="diagram-scroll" tabindex="0" role="group" aria-label="eBPFShield architecture diagram, scrollable">
+<svg viewBox="0 0 800 490" role="img" aria-labelledby="ebpf-t ebpf-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ebpf-t">eBPFShield architecture</title>
 <desc id="ebpf-d">Kernel space: a kprobe on tcp_v4_connect emits connection events to a perf buffer; kprobes on tcp_sendmsg and udp_sendmsg record the process behind each port-53 socket in a hash map; a socket filter matches DNS packets, looks up the owning process in that map and emits DNS events. User space: a Python BCC program matches destination IPs against threat-intelligence feeds pulled by update_feeds.sh and applies a print, suspend, dump or kill action, and separately decodes and logs DNS queries and answers. Machine-learning IP reputation is shown as a roadmap item, not shipped.</desc>
 <defs>

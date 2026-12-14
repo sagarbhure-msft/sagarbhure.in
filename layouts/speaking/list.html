@@ -6,24 +6,21 @@
 {{- $years = $years | uniq | sort }}
 {{- $events := slice }}{{ range $talks }}{{ $events = $events | append .event }}{{ end }}
 {{- $events = $events | uniq }}
-<header class="page-head page-head--split">
+<header class="page-head">
   <div class="wrap split">
     <div>
       <p class="label"><b>●</b>&nbsp; Speaking</p>
       <h1>{{ .Params.headline | default .Title }}</h1>
       {{- with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
-      <dl class="hero-meta">
+      <dl class="stat-row">
         <div><dt>Appearances</dt><dd>{{ len $talks }}</dd></div>
         <div><dt>Events</dt><dd>{{ len $events }}</dd></div>
         <div><dt>Since</dt><dd>{{ index $years 0 }}</dd></div>
       </dl>
     </div>
-    <figure class="photo stage">
-      <picture>
-        <source type="image/webp" srcset="/images/stage-bh-asia-2023-720.webp 720w, /images/stage-bh-asia-2023-1033.webp 1033w" sizes="(min-width: 981px) 40vw, calc(100vw - 40px)">
-        <img src="/images/stage-bh-asia-2023-720.webp" width="720" height="561" alt="Sagar Bhure presenting at Black Hat Asia 2023" loading="eager" decoding="async">
-      </picture>
-      <figcaption>Black Hat Asia, Singapore, 2023</figcaption>
+    <figure class="frame stage">
+      <div class="ph"><img src="/images/stage-bh-asia-2023-1033.webp" srcset="/images/stage-bh-asia-2023-720.webp 720w, /images/stage-bh-asia-2023-1033.webp 1033w" sizes="(min-width: 1240px) 480px, (min-width: 881px) 40vw, calc(100vw - 54px)" width="1033" height="805" alt="Sagar Bhure presenting at Black Hat Asia 2023" fetchpriority="high" decoding="async"></div>
+      <figcaption><span><b>Fig. 0</b> — On stage</span><span>Black Hat Asia, Singapore, 2023</span></figcaption>
     </figure>
   </div>
 </header>
@@ -95,16 +92,16 @@
     <div>
     <div class="kit">
       <div class="kit-bios">
-        <div class="bio-block">
+        <div class="bio-block" data-reveal>
           <div class="bio-head"><h3 class="label">Short bio · {{ len (split $short " ") }} words</h3><button type="button" class="copy-btn" data-copy="bio-short">Copy</button></div>
           <p id="bio-short">{{ $short }}</p>
         </div>
-        <div class="bio-block">
+        <div class="bio-block" data-reveal>
           <div class="bio-head"><h3 class="label">Long bio · {{ len (split $long " ") }} words</h3><button type="button" class="copy-btn" data-copy="bio-long">Copy</button></div>
           <p id="bio-long">{{ $long }}</p>
         </div>
       </div>
-      <figure class="portrait kit-photo">
+      <figure class="kit-photo">
         <img src="/images/portrait-480.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-960.webp 960w" sizes="(min-width: 881px) 240px, 60vw" width="480" height="600" alt="Portrait of Sagar Bhure" loading="lazy" decoding="async">
         <figcaption><a class="btn" href="{{ .Params.headshot | default "/images/portrait.jpg" }}" download="sagar-bhure-headshot.jpg">Download headshot</a><span class="kit-meta">JPG · 960 × 1200</span></figcaption>
       </figure>

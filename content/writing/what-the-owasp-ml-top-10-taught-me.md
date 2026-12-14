@@ -1,7 +1,7 @@
 ---
-title: "What the OWASP ML Top 10 taught me about threat-modeling ML"
+title: "A list is a vocabulary, not a checklist: threat-modeling ML after the OWASP Top 10"
 date: 2026-09-15
-summary: "Writing a list of the ten most critical attacks on machine learning systems taught me less about the attacks than about where to look for them. Notes on lifecycles, overlaps, and why a list is a vocabulary rather than a checklist."
+summary: "Writing the OWASP ML Top 10 taught me less about the attacks than about where to look for them: lifecycles, overlaps and the limits of lists."
 tags: ["adversarial-ml", "ai-security", "threat-modeling", "owasp"]
 draft: false
 review: true

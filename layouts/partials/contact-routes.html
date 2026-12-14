@@ -1,21 +1,31 @@
-{{- /* Contact routes. Context: dict "advisory" (bool: show advisory as a full route) */ -}}
+{{- /* Contact routes as rows. Context: dict "advisory" (bool). Reads routes from content/contact.md when present. */ -}}
 {{- $email := hugo.Data.profile.email | default site.Params.email }}
-{{- $routes := slice
-  (dict "id" "speaking" "title" "Speaking" "subject" "Speaking invitation" "note" "Conference talks, workshops, trainings and panels on AI security, agent systems and eBPF." "more" "/speaking/" "moreLabel" "Talks and speaker bio")
-  (dict "id" "research" "title" "Research collaboration" "subject" "Research collaboration" "note" "Joint investigations, papers and open-source work, including the OWASP ML Security Top 10." "more" "/research/" "moreLabel" "Research")
+{{- $more := dict "speaking" (slice "/speaking/" "Talks and speaker bio") "research" (slice "/research/" "Research") "advisory" (slice "/advisory/" "How advisory works") }}
+{{- $routes := slice }}
+{{- with site.GetPage "/contact" }}{{ with .Params.routes }}
+  {{- range . }}
+    {{- $id := index (split (lower .subject) " ") 0 }}
+    {{- $routes = $routes | append (dict "id" $id "title" .label "subject" .subject "note" .text) }}
+  {{- end }}
+{{- end }}{{ end }}
+{{- if not $routes }}
+{{- $routes = slice
+  (dict "id" "speaking" "title" "Speaking invitation" "subject" "Speaking invitation" "note" "Conference talks, workshops, trainings and panels on AI security, agent systems and eBPF.")
+  (dict "id" "research" "title" "Research collaboration" "subject" "Research collaboration" "note" "Joint investigations, papers and open-source work, including the OWASP ML Security Top 10.")
+  (dict "id" "advisory" "title" "Advisory inquiry" "subject" "Advisory inquiry" "note" "Selectively available, subject to conflict review. Please do not send confidential details in a first message.")
 }}
-{{- if .advisory }}
-{{- $routes = $routes | append (dict "id" "advisory" "title" "Advisory" "subject" "Advisory inquiry" "note" "Selectively available, subject to conflict review. Please do not send confidential details in a first message." "more" "/advisory/" "moreLabel" "How advisory works") }}
 {{- end }}
-<ul class="routes">
-  {{- range $routes }}
-  <li class="route" id="route-{{ .id }}">
-    <h3>{{ .title }}</h3>
-    <p>{{ .note }}</p>
-    <p class="route-actions">
-      <a class="btn" href="{{ printf "mailto:%s?subject=%s" $email (replace .subject " " "%20") | safeURL }}">Email: {{ .subject }}</a>
-      <a class="more" href="{{ .more }}">{{ .moreLabel }}</a>
-    </p>
+{{- if not .advisory }}{{ $routes = where $routes "id" "ne" "advisory" }}{{ end }}
+<ol class="routes">
+  {{- range $i, $r := $routes }}
+  <li class="route" id="route-{{ $r.id }}" data-reveal>
+    <span class="n" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+    <h3>{{ $r.title }}</h3>
+    <p>{{ $r.note }}</p>
+    <div class="route-go">
+      <a class="btn" href="{{ printf "mailto:%s?subject=%s" $email (replace $r.subject " " "%20") | safeURL }}">Email<span class="sr-only">: {{ $r.subject }}</span> <span class="arr" aria-hidden="true">→</span></a>
+      {{- with index $more $r.id }}<a class="more" href="{{ index . 0 }}">{{ index . 1 }}</a>{{ end }}
+    </div>
   </li>
   {{- end }}
-</ul>
+</ol>

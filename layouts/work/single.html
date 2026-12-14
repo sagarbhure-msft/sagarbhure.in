@@ -1,6 +1,6 @@
 {{ define "main" }}
 <header class="page-head">
-  <div class="wrap">
+  <div class="wrap head-grid">
     <p class="label"><a href="/work/">Work</a> <span aria-hidden="true">/</span> <b>{{ .Params.kind | default "Project" }}</b></p>
     <h1>{{ .Title }}</h1>
     {{- with .RawSummary }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
